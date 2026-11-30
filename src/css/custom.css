@@ -44,3 +44,16 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* Search box sits in the centre of the top bar on desktop; on phones it keeps its normal place */
+@media (min-width: 997px) {
+  .navbar__inner { position: relative; }
+  .navbar .navbar__search {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+  }
+  .navbar .navbar__search-input { width: 22rem; max-width: 40vw; }
+}

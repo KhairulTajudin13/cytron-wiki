@@ -63,3 +63,22 @@
   color: var(--ifm-color-emphasis-700);
   margin-top: -0.5rem;
 }
+
+/* Product list: target of the "Browse products" button */
+.productsSection {
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 0.5rem);
+}
+.productsSection .sectionTitle {
+  margin-top: 0;
+  padding-top: 1.5rem;
+}
+.slideDown {
+  animation: slideDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-36px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slideDown { animation: none; }
+}
