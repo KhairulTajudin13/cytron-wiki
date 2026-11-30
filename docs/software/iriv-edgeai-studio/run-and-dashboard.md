@@ -7,104 +7,104 @@ description: "Start and stop systems in IRIV EdgeAI Studio, switch detection, sn
 
 # System Control and Dashboard
 
-Start and stop systems, switch AI detection on, and watch the results live.
-
 ## System Control
 
-Go to **Run > System Control**, click **Start** on your system and switch **Detection** on.
+A system has two things that can be started and stopped.
 
-![System Control page](/img/software/iriv-edgeai-studio/image70.webp)
-
-The System Control page lists every system in one table. It consists of several parts that you should be familiar with.
-
-1. **System Control** - Opens the table of all systems from the sidebar.
-
-2. **System and Status** - The system name, and whether it is Running or Stopped.
-
-3. **Camera / Source and Model**
-
-    - **Camera / Source** - the camera or video file the system reads from.
-
-    - **Model** - the AI model in use, e.g. yolov8s.
-
-4. **Switches**
-
-    - **Detection** - switches the AI detection on or off.
-
-    - **Snap** - allows the system to save snapshots.
-
-    - **Record** - allows the system to record video clips.
-
-    - **Autostart** - starts the system automatically whenever the IRIV boots up.
-
-![Detection, Snap, Record and Autostart switches](/img/software/iriv-edgeai-studio/image42.webp)
-
-5. **Start / Restart / Stop** - The buttons at the end of each row control the system.
-
-![Start, Restart and Stop buttons](/img/software/iriv-edgeai-studio/image8.webp)
-
-    1. **Start** - starts the system.
-    2. **Restart** - restarts the system.
-    3. **Stop** - stops the system.
-
-:::tip
-
-Turn on Autostart if the system should keep running after a power cut or reboot.
-
-:::
-
-A message confirms the system is starting.
-
-![System is starting message](/img/software/iriv-edgeai-studio/image103.webp)
+| What | Where | Effect |
+|---|---|---|
+| **The system** | Home page, **Stop / Start** on the system card | Stops or starts the whole system. The card shows running while it is started. |
+| **AI detection** | **Start / Stop** on the Dashboard or on Camera Setup | Starts or stops detection inside a running system. When stopped, the last counts stay on the cards. |
+| **Auto-start** | Home page, switch on the system card | Starts the system automatically whenever the IRIV boots up. |
 
 :::note
 
-The system pages come up within a few seconds, but AI detection stays off until you turn on Detection in System Control.
+The Start button on the Dashboard only appears once the camera and model are set up.
 
 :::
 
 ## Dashboard
 
-Go to **Overview > Dashboard** to see the live video and cards update in real time.
+Go to Overview > Dashboard to see the live video and cards update in real time.
 
-![Dashboard with live video, cards, class filters and status bar](/img/software/iriv-edgeai-studio/image114.webp)
+![Dashboard](/img/software/iriv-edgeai-studio/manual/dash-page.webp)
 
-The Dashboard consists of several sections that you should be familiar with.
+*Figure 1: Dashboard*
 
-1. **Dashboard** - Open the Dashboard from the Overview menu of the system sidebar.
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Stop / Start** | Stops or starts AI detection. |
+| 2 | **Edit dashboard** | Opens the Dashboard Builder to change the layout. |
+| 3 | **Analytics** | Goes to the Analytics page. |
+| 4 | **Live video** | The camera picture with a box and label around each detected object. |
+| 5 | **Cards** | The cards built on your workflow, here In, Out, Inside and Crossing. |
+| 6 | **Status bar** | CPU, RAM, CPU temperature, NPU temperature, loaded models and FPS. |
 
-2. **Dashboard Buttons**
+### Building your own dashboard
 
-    1. **Start / Stop** - starts or stops the system; when stopped, the last counts stay on the cards.
-    2. **Edit dashboard** - opens the Dashboard Builder to change the layout.
-    3. **Analytics** - jumps to the Analytics page.
+Click **Edit dashboard** to open the Dashboard Builder.
 
-    ![Dashboard buttons: Stop, Edit dashboard, Analytics](/img/software/iriv-edgeai-studio/image91.webp)
+![Dashboard Builder](/img/software/iriv-edgeai-studio/manual/dash-builder.webp)
 
-3. **Live Video** - The real-time camera feeds with a box and label around each detected object.
+*Figure 2: Dashboard Builder*
 
-4. **Status Cards** - Cards built from your workflow, e.g. a count (People In Zone Counting) or a status (Zone Status).
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Back to dashboard** | Returns to the Dashboard. |
+| 2 | **Widgets** | Ready-made widgets: **Live video** (the camera feed), **Camera snaps** (latest snapshots), **Class filter** (pause or run a named Class Filter), **Image card** (a picture you upload) and **Text card** (your own words). Drag one onto the canvas, or double-click it to add it at the end. |
+| 3 | **Dashboard cards** | The cards you drew on the Workflow canvas, grouped by kind (Number tile, Area chart, Table). Drag one onto the canvas, or click it to add it at the end. |
+| 4 | **Size and View** | **Small / Medium / Big** set the card size; **View** shows a preview. |
+| 5 | **Canvas** | Drag a widget by the handle at its top left to move it, drag its bottom-right corner to resize it, use the arrows to move it up or down, and click × to remove it. |
+| 6 | **Properties** | Click a widget on the canvas to edit its settings here. |
+| 7 | **Save** | The badge says unsaved while you have changes. Click **Save**, then go back to the Dashboard to see the result. |
 
-5. **Class Filter** - Lists each Class Filter in the workflow so you can pause or run it from the Dashboard.
+### Widget properties
 
-    - **Filter name** - the name of the Class Filter, e.g. people detection.
-    - **Switch** - shows Running; click to pause or run that filter.
+Click a widget on the builder canvas. Its settings open in the **Properties** panel, in four groups: Card, Data, Appearance and Layout.
 
-    ![Class filter switches on the Dashboard](/img/software/iriv-edgeai-studio/image90.webp)
+![Widget Properties](/img/software/iriv-edgeai-studio/manual/x-builder-props.webp)
 
-6. **Detection Cards** - Show an alert colour and label (e.g. PEOPLE) when the condition is active, or “Everything within limits” when it is not.
+*Figure 3: Widget Properties*
 
-7. **Status Bar** - Live CPU, RAM, CPU temperature, NPU temperature, the number of loaded models and FPS.
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Selected widget** | The widget being edited. |
+| 2 | **Card** | The Title, the Caption and **Show as**. |
+| 3 | **Data** | Where the value comes from and how it is worked out. |
+| 4 | **Appearance** | Title, colours, sizes and animation. |
+| 5 | **Layout** | Width, order and when the widget is shown. |
 
-![Status bar: CPU, RAM, temperatures, models and FPS](/img/software/iriv-edgeai-studio/image78.webp)
+| Setting | Choices |
+|---|---|
+| **Show as** | stat tile (one value: number or text), gauge (a dial), status (a state), table (the latest rows), Bar chart, Pie chart, Donut chart, Radar chart, Line graph, Spline graph (smoothed), Area graph (filled), timeline, heatmap, live video, camera snaps. |
+| **Source** | Live value (a value a rule publishes, as it is right now), Live counts by group, Recent events, Past events counted, History over time, or dataset (a table of the Database). |
+| **Work out** | total rows, total value, average value, smallest value, largest value, the latest value, total different values, or value changes. |
+| **Of which column** | The column of the table that is worked out. |
+| **Date range** | All time, or Follow the Analytics date picker, among others. |
+| **Unit label** | A word shown after the value, for example cars. |
+| **Camera** | For a live video widget: the camera it shows. Blank means the first camera. |
 
-While AI detection is running, the card shows the live value:
+![Appearance Settings of a Widget](/img/software/iriv-edgeai-studio/manual/x-builder-appearance.webp)
 
-![Card showing a live value](/img/software/iriv-edgeai-studio/image52.webp)
+*Figure 4: Appearance Settings of a Widget*
 
-When detection is stopped, it shows **AI OFFLINE - Detection is off**. Turn Detection back on in System Control to see the value again.
+| Appearance setting | Choices |
+|---|---|
+| **Show title** | Shows or hides the title of the card. |
+| **Placement** | Alignment: Left, Centre or Right. Position: Above, Middle or Below. |
+| **Template** | plain, accent (filled with the colour), outline (coloured border) or soft (faint tint). |
+| **Accent colour / Card colour** | Pick the colours of the card. |
+| **Title & note size / Value size** | S, M, L or XL. |
+| **Animation** | none, fade in, scale in, scale out, slide up, down, left or right, rotate in, grow, stagger, fade out and back, morph, opacity, colour transition, or enter / update / exit. Grow and stagger need a chart. |
 
-![Card showing AI OFFLINE](/img/software/iriv-edgeai-studio/image3.webp)
+| Layout setting | Choices |
+|---|---|
+| **Width** | 1 of 4, 2 of 4, 3 of 4 or 4 of 4 of the page width. |
+| **Arrange** | Bring to front, Bring forward, Send backward or Send to back. |
+| **Grid cell** | The position of the widget on the grid. |
+| **Only when capability** | Always show, or show the widget only when the system has a certain capability. |
+
+For every card type, the builder settings and the colours, see [Dashboard and Analytics](./dashboard-and-analytics/index.md).
 
 ## Live Preview
 
@@ -132,38 +132,6 @@ Open Live Preview from the main sidebar to watch up to 4 feeds at once without l
 
     ![Feed header with name, FPS and clear button](/img/software/iriv-edgeai-studio/image98.webp)
 
-## Dashboard Builder
-
-Click **Edit dashboard** to open the Dashboard Builder.
-
-![Dashboard Builder](/img/software/iriv-edgeai-studio/image195.webp)
-
-The Dashboard Builder consists of several sections that you should be familiar with.
-
-1. **Widgets** - Ready-made widgets you can add to any dashboard. Drag one onto the canvas, or double-click it to add it to the end.
-
-    - **Live video** - the camera feed.
-
-    - **Class filter** - a switch to pause or run a named Class Filter.
-
-    - **Image card** - a picture you upload, e.g. a logo or site map.
-
-    - **Text card** - your own words, e.g. a title or instructions.
-
-2. **Dashboard cards** - The cards you drew on the Workflow canvas, grouped by type (e.g. Number tile, Line chart, Area chart). Drag one onto the canvas, or click it to add it to the end.
-
-3. **Size and View**
-
-    - **Small / Medium / Big** - set the default size for new widgets.
-
-    - **View** - shows a preview of the finished dashboard.
-
-4. **Canvas** - Arrange your dashboard here. Drag a widget by the handle at its top left to move it, drag its bottom-right corner to resize it, use the arrows to move it up or down, and click × to remove it.
-
-5. **Properties** - Click a widget on the canvas to edit its settings here, e.g. its title or the camera it shows.
-
-6. **Save and Back to dashboard** - Click Save (a “saved” label appears), then Back to the dashboard to see the result.
-
 ---
 
-**Source:** IRIV EdgeAI Studio User Manual, Rev 1.0 (Draft), Cytron.
+**Source:** IRIV EdgeAI Studio User Manual, Rev 1.5 (Draft), Cytron. Written from IRIV EdgeAI Studio version 1.0.16; screens and wording may change in later versions.

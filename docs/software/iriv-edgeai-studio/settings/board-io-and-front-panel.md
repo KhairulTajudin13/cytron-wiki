@@ -7,86 +7,51 @@ description: "Choose which IRIV EdgeAI CM5 terminals IRIV EdgeAI Studio controls
 
 # Board I/O and Front Panel
 
-Choose which IRIV terminals IRIV EdgeAI Studio controls, and set up the OLED screen, USER button and buzzer on the front panel. For wiring, see the [IRIV EdgeAI CM5 I/O Reference](../../../products/iriv-edgeai-cm5/io-reference.md).
-
 ## Board I/O
 
-Go to **Settings > Board I/O**.
+Go to Settings > Board I/O. This page decides which hardware connections are controlled by IRIV EdgeAI Studio. Connections it controls can be used by the Board I/O nodes in the Workflow.
 
-![Board I/O tab](/img/software/iriv-edgeai-studio/image171.webp)
+![Hardware Inputs and Outputs](/img/software/iriv-edgeai-studio/manual/set-boardio.webp)
 
-Board I/O decides which of the board's terminals IRIV EdgeAI Studio controls. Terminals it owns can be used by Board I/O nodes in the Workflow.
+*Figure 1: Hardware Inputs and Outputs*
 
-1. **Front panel notice** - While the front panel is running it uses BUTTON and BUZZER; turn it off under Front Panel to drive them from a workflow.
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Front Panel Controls** | While the front panel is on, it uses the Button and Buzzer. To drive them from a workflow instead, turn off front-panel control under Settings > Front Panel. |
+| 2 | **Connection** | DI0 and DI1 (digital inputs), DO0 and DO1 (digital outputs), L0 and L1 (PWM / LED), BUZZER (digital output) and BUTTON (digital input). |
+| 3 | **Hardware Pin** | BCM 22, 27, 23, 24, 12, 13, 19 and 4, in the same order. |
+| 4 | **Currently Used By** | Shows which rule is using each connection. |
+| 5 | **Device Control** | Switch a connection off to hand it to another program. This device will then not read or drive it. |
+| 6 | **Node-RED Integration** | Starts or stops the Node-RED flow tool installed on the board. While it runs, its flow controls the connections it uses, plus the display, the buzzer and the USER button. |
 
-2. **Terminal**
+:::note
 
-    - **DI0, DI1** - digital inputs (BCM 22, BCM 27).
+A released connection is no longer offered in the workflow node list. Workflows that use it stay saved but do not operate until this device controls the connection again. A connection cannot be released while a rule is using it.
 
-    - **DO0, DO1** - digital outputs (BCM 23, BCM 24).
-
-    - **L0, L1** - PWM / LED lighting outputs (BCM 12, BCM 13). They switch VIN and are not powered from USB-C.
-
-    - **BUZZER, BUTTON** - digital output (BCM 19) and digital input (BCM 4).
-
-3. **Used By** - Shows which rule is using each terminal.
-
-4. **Owned by this platform** - Switch a terminal off to hand it to another program instead of IRIV EdgeAI Studio; it will then not read or drive it.
-
-5. **Node-RED (factory flow)** - Starts or stops the pre-installed Node-RED flow. If you control a terminal from Node-RED or your own program, release it here first so two programs do not drive it at once.
-
-6. **Release rules**
-
-    - **Released terminal** - disappears from the Workflow palette; nodes already using it go idle and come back when it is taken back.
-
-    - **Driven terminal** - cannot be released while a rule drives it; remove or disable those rules first.
+:::
 
 ## Front Panel
 
-Go to **Settings > Front Panel**.
+Go to Settings > Front Panel to control the board’s OLED display, the USER button and the buzzer.
 
-![Front Panel tab](/img/software/iriv-edgeai-studio/image49.webp)
+![Front Panel Settings](/img/software/iriv-edgeai-studio/manual/set-frontpanel.webp)
 
-The Front Panel controls the board's OLED display, the USER button and the buzzer.
+*Figure 2: Front Panel Settings*
 
-1. **Front panel switch** - Turns the front panel on or off and shows whether the Screen, USER button and Buzzer are ready.
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Front panel switch** | Turns the front panel on or off and shows whether the Screen, USER button and Buzzer are ready. |
+| 2 | **Preview** | Shows what the OLED is displaying. |
+| 3 | **Next on device / Beep** | Moves the real display to the next page, or sounds the buzzer. |
+| 4 | **Pages** | The pages the USER button steps through: Identity, Wi-Fi access point, Dashboard address, IP addresses and Status. Untick a page to drop it from the rotation, or click its name to preview it. |
+| 5 | **Controls** | **USER button steps the pages**, **Buzzer** (a short beep on every press) and **Hold USER for 5 seconds to reset the master password**. The access point name is shown for reference. |
+| 6 | **Discard / Save** | Click **Save** to keep your changes. |
+| 7 | **Refresh** | Reloads the front panel status. |
 
-2. **Refresh** - Reloads the front panel status.
+![Status Screen on the OLED Display](/img/software/iriv-edgeai-studio/manual/oled-status.webp)
 
-3. **Preview** - Shows what the OLED is displaying.
-
-4. **Next on device / Beep**
-
-    - **Next on device** - moves the real display to the next page.
-
-    - **Beep** - sounds the buzzer.
-
-5. **Pages** - The pages the USER button steps through: Identity, Wi-Fi access point, Dashboard address, IP addresses and CM5 status. Untick a page to drop it from the rotation, or click its name to preview it.
-
-6. **Wording** - Edit the text of the selected page (see below).
-
-Scroll down to edit the wording and controls, then click **Save**.
-
-![Front panel wording and controls](/img/software/iriv-edgeai-studio/image46.webp)
-
-1. **Wording lines** - Every line of the page can be edited, including a footer line shown under the rule on every page.
-
-2. **Facts you can drop in** - A name in braces is replaced by the device's own information; click a fact such as `{ai_hat}` or `{cpu_temp}` to insert it.
-
-3. **Length limits** - A small row holds 21 characters and the large Identity rows hold six; the preview shows exactly how it will look.
-
-4. **Controls**
-
-    - **USER button steps the pages** - turn off to keep the pages showing without cycling.
-
-    - **Buzzer** - a short beep on every press, a longer one when a long press acts.
-
-    - **Hold USER for 5 seconds** - starts a master password reset (see [Forgot the master password](../connect-and-sign-in.md#forgot-the-master-password)).
-
-5. **Access point name** - The device's access point name, shown for reference.
-
-6. **Discard / Save** - Click Save to keep your changes, or Discard to undo them.
+*Figure 3: Status Screen on the OLED Display*
 
 ---
 
-**Source:** IRIV EdgeAI Studio User Manual, Rev 1.0 (Draft), Cytron.
+**Source:** IRIV EdgeAI Studio User Manual, Rev 1.5 (Draft), Cytron. Written from IRIV EdgeAI Studio version 1.0.16; screens and wording may change in later versions.

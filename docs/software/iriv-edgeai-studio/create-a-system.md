@@ -7,138 +7,212 @@ description: "Create an AI vision system in IRIV EdgeAI Studio from a template o
 
 # Create a System
 
-A **system** is one AI vision project: a camera, an AI model, a workflow and a dashboard. One IRIV runs up to four systems.
+## Create Your First System
 
-## Start the New System Wizard
+A system is one AI vision application: its model, cameras, workflow, dashboard and data. The quickest way to create one is from a template.
 
-On the Systems page, click **Create Your First System** if no systems exist, or click **+ New System** or the dashed **New System** card to create one.
+### 1. Explore a template
 
-![Empty Systems page with the Create your first system card](/img/software/iriv-edgeai-studio/image144.webp)
+On the Home page, hover a template such as **People Counting** and click **Explore this**.
 
-The wizard creates a system in three short steps. When it opens, it checks for updated templates first.
+![Template Preview](/img/software/iriv-edgeai-studio/manual/tpl-preview.webp)
 
-### Step 1: What is it detecting?
+*Figure 1: Template Preview*
 
-While it checks, the wizard shows **Checking for the latest templates…**
-
-![Wizard checking for the latest templates](/img/software/iriv-edgeai-studio/image210.webp)
-
-When it is done, it shows **Templates are up to date** and lists the templates.
-
-![Wizard step 1: choose a template](/img/software/iriv-edgeai-studio/image212.webp)
-
-1. **Choose a template** - Click a template, for example AI People Counting. The other templates are AI Object Detection, AI Restricted Zone, AI Smart Parking and Blank Canvas.
-
-2. **Next** - Click Next to go to the next step.
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Template name** | The name and a short description of the template. |
+| 2 | **Use this template** | Starts a new system from this template. |
+| 3 | **Close** | Closes the preview. |
+| 4 | **Preview video** | A short video of the finished system. |
+| 5 | **What you get** | The dashboard, workflow and records that come with the template. |
 
 :::note
 
-Templates now update automatically together with each software update, so there is no need to update them manually. Systems you already created are not changed.
+Templates are updated together with each software update. Systems you already created from a template are not changed.
 
 :::
 
-### Step 2: Name the system
+### 2. Name the system
 
-![Wizard step 2: name the system](/img/software/iriv-edgeai-studio/image24.webp)
+Click **Use this template**. The **Create an AI-vision system** window opens. You can also open it from an empty **Click Here** slot or from **Get Started**.
 
-1. **System name** - Type a name, for example “People Counting”. Folder name, port and server process are handled for you.
+![Create an AI-Vision System, Step 1 of 2](/img/software/iriv-edgeai-studio/manual/wiz-1.webp)
 
-2. **More options (optional)**
+*Figure 2: Create an AI-Vision System, Step 1 of 2*
 
-    1. **System name** - the folder name and the system's ID in its address; lowercase letters, digits and underscores only. Filled in from the name if left blank.
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Template** | The template to start from. Click another one to change it. |
+| 2 | **System name** | Type a name, for example “People Counting”. Everything technical is set up for you. |
+| 3 | **Save data on** | Choose **eMMC** or **NVMe**. Each shows the space left. NVMe is recommended for recordings. |
+| 4 | **Cancel / Next** | Click **Next** to review. |
+| 5 | **Step** | Shows your place in the two steps. |
 
-    2. **Subtitle** - shown under the name on the system card.
+### 3. Review and create
 
-    3. **Icon** - 1 or 2 characters shown on the card cover. By default, the first letter of the name.
+![Create an AI-Vision System, Step 2 of 2](/img/software/iriv-edgeai-studio/manual/wiz-2.webp)
 
-    4. **Start it now** - On: the system starts as soon as it is created. Off: it shows offline until you start it.
+*Figure 3: Create an AI-Vision System, Step 2 of 2*
 
-3. **Next** - Click Next to review.
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Summary** | Check the template, name, system name (used in its address), subtitle, address, start setting and where the data is saved. |
+| 2 | **Back** | Returns to the first step. |
+| 3 | **Create system** | Creates the system. |
 
-### Step 3: Review and create
+A message confirms that the system is ready. Its card appears under **Your systems**, and the capacity monitor counts go up.
 
-![Wizard step 3: review and create](/img/software/iriv-edgeai-studio/image58.webp)
+![New System on the Home Page](/img/software/iriv-edgeai-studio/manual/home-created.webp)
 
-1. **Summary** - Check the detection format, name, slug, subtitle, address, internal port and start setting.
+*Figure 4: New System on the Home Page*
 
-2. **Create system** - Creates the system. To delete it later, use **Select** on the Systems page.
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **System card** | The new system. |
+| 2 | **Capacity monitor** | Shows 1 / 4 systems, AI processes and cameras in use. |
+| 3 | **Running count** | How many of your systems are running, for example 1 of 1 running. |
+| 4 | **Confirmation** | “People Counting is ready”. |
 
-## Open and Start the System
+:::note
 
-### The new system card
+A system created from a template starts straight away and plays the test video that comes with the template, so you can see it working before you connect your own camera.
 
-The new system appears on the Systems page as a card, and the Systems Created counter goes up by one.
+:::
 
-![New system card with status, card buttons, start and open](/img/software/iriv-edgeai-studio/image43.webp)
+## The System Card
 
-1. **Status** - Shows offline until the system is started.
+Hover the system card to show its buttons.
 
-2. **Card buttons** - Change the card picture, rename the system or export it.
+![System Card Buttons](/img/software/iriv-edgeai-studio/manual/card-hover.webp)
 
-3. **Start this system** - Starts the system.
+*Figure 5: System Card Buttons*
 
-4. **Open** - Click the arrow to open the system.
-
-### The setup guide
-
-When the new system opens, its Dashboard is still empty and a **setup guide** window appears. The guide takes you through three steps: choose an AI model, point it at a camera, and turn detections into decisions.
-
-![New system Dashboard with the setup guide window](/img/software/iriv-edgeai-studio/image132.webp)
-
-Every setup guide window has the same buttons:
-
-![Setup guide buttons: Go to, Skip, minimise and close](/img/software/iriv-edgeai-studio/image199.webp)
-
-1. **Go to … / Done - next: …** - opens the page for this step. Once you are on that page, the button changes to **Done - next: …** so you can move on when you finish.
-
-2. **Skip** - skips this step and moves on to the next one.
-
-3. **- (Minimise)** - hides the window so you can work on the page. The guide stays in the bottom-right corner as a small **Setup 1/3** button; click it to open the guide again and continue where you left off.
-
-4. **× (Close)** - closes the setup guide.
-
-![Minimised setup guide in the bottom-right corner](/img/software/iriv-edgeai-studio/image187.webp)
-
-Close-up of the minimised guide in the bottom-right corner:
-
-![Close-up of the Setup 1/3 button](/img/software/iriv-edgeai-studio/image147.webp)
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Stop / Start** | Stops or starts the system. |
+| 2 | **Delete** | Removes the system for good, after a confirmation. |
+| 3 | **Open system** | Opens the system. |
+| 4 | **Set image** | Sets the picture shown on the card. |
+| 5 | **Edit this system** | Changes the name shown on the card. |
+| 6 | **Save as template** | Saves this system as a template under My templates. |
+| 7 | **Export this system to a file** | Downloads the system so it can be imported on another board. |
+| 8 | **Status** | Shows running when the system is started. |
+| 9 | **Auto-start** | Switch it on to start the system automatically whenever the IRIV boots up. |
 
 :::tip
 
-The guide window may cover part of the page. Minimise it, set up what is needed on the page, then click **Setup 1/3** to bring it back and carry on.
+Turn on Auto-start if the system should keep running after a power cut or reboot.
 
 :::
 
-#### Guide step 1 of 3: Choose an AI model
+![Edit System Window](/img/software/iriv-edgeai-studio/manual/edit-system.webp)
 
-Click **Go to AI Models**. See [AI Models](./ai-models.md). Pick a built-in model or a .hef from the board. Nothing can be detected until the system knows what to look for.
+*Figure 6: Edit System Window*
 
-![Setup guide step 1 on the AI Models page](/img/software/iriv-edgeai-studio/image188.webp)
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **System name** | Type the new name. Leave it blank to go back to the original name. |
+| 2 | **Save** | Saves the name. |
 
-1. **Done - next: Camera Setup** - click it after choosing the model to go to Step 2.
+### Save a system as a template
 
-2. **Setup 1 of 3 / Skip / Next: Camera Setup** - the same guide steps are also at the top of the page, so you can still move on while the window is minimised.
+Click **Save as template** on the system card to reuse the system as a starting point for new systems.
 
-#### Guide step 2 of 3: Point it at a camera
+![Save as Template](/img/software/iriv-edgeai-studio/manual/x-saveastemplate.webp)
 
-On Camera Setup, connect a USB, IP (RTSP) or GigE camera, then draw your zones on the same page once the picture is up.
+*Figure 7: Save as Template*
 
-![Setup guide step 2 on the Camera Setup page](/img/software/iriv-edgeai-studio/image203.webp)
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Template name** | The name shown under My templates. |
+| 2 | **Description (optional)** | One line about what the template is for. |
+| 3 | **What is kept** | The workflow, zones, dashboard and settings are kept. Cameras, passwords, ports and recorded data are not. A template never runs by itself; you create a new system from it. |
+| 4 | **Save on** | Choose **eMMC** or **NVMe**. |
+| 5 | **Save template** | Saves the template. |
 
-1. **Add a camera** - opens the Add a camera window to choose the camera (see [Camera Setup and Zones](./camera-setup.md)). Minimise the guide first if it is in the way.
+### Export a system
 
-2. **Done - next: Workflow** - click it when the camera and zones are ready to go to Step 3.
+Click **Export this system to a file** on the system card. The system is downloaded as a .zip file, which can be added to another board with **Import system**. Export a system before deleting it if you may need it again.
 
-#### Guide step 3 of 3: Turn detections into decisions
+### Delete a system
 
-On the [Workflow](./workflow.md) page, wire the counts, conditions and alerts. This is where the system stops watching and starts doing something.
+Click the red **Delete** button on the system card. A confirmation window appears.
 
-![Setup guide step 3 on the Workflow page](/img/software/iriv-edgeai-studio/image170.webp)
+![Delete a System](/img/software/iriv-edgeai-studio/manual/x-delete-system.webp)
 
-1. **Finish** - click it in the guide window when the workflow is ready to end the setup guide.
+*Figure 8: Delete a System*
 
-2. **Finish** - the same button at the top of the Workflow page (next to Setup 3 of 3 and Skip).
+:::warning
+
+Deleting stops the system and removes it from the board with its workflow, dashboard, pictures and recorded data. This cannot be undone.
+
+:::
+
+## Open the System
+
+Click **Open system** on the card. The system opens on its Dashboard, and a welcome window offers to guide you through the setup.
+
+![System Interface and Welcome Window](/img/software/iriv-edgeai-studio/manual/sys-welcome.webp)
+
+*Figure 9: System Interface and Welcome Window*
+
+The system interface consists of several sections that you should be familiar with.
+
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Sidebar** | The pages of this system, grouped as Overview, AI Configuration, Data, AI Preparation and Diagnostics. |
+| 2 | **Home icon** | Returns to the Home page (Back to Systems). |
+| 3 | **Sidebar toggle and page name** | Hides or shows the sidebar, and shows where you are. |
+| 4 | **Guide** | Opens the guide for the page you are on. |
+| 5 | **Welcome window** | Lists the six steps of the setup guide. |
+| 6 | **Start** | Starts the setup guide at AI Models. |
+| 7 | **Skip** | Skips the setup guide. Skip (or ×) also turns the page guides off. |
+| 8 | **Status bar** | CPU, RAM, CPU temperature, NPU temperature, number of loaded models and FPS. |
+| 9 | **Page buttons** | The buttons of the current page, here Stop, Edit dashboard and Analytics. |
+
+| Sidebar group | Pages |
+|---|---|
+| **Overview** | Dashboard, Analytics, Footage |
+| **AI Configuration** | AI Models, Camera Setup, Workflow |
+| **Data** | Database |
+| **AI Preparation** | Dataset, Dataset Library |
+| **Diagnostics** | Events Logs, System Log |
+
+### The setup guide
+
+The setup guide takes you through six pages in order: **AI Models**, **Camera Setup**, **Database**, **Workflow**, **Dashboard** and **Analytics**. While it runs, a **Setup guide** box stays at the bottom of the sidebar, and each page opens its own page guide.
+
+| Item | What it does |
+|---|---|
+| **Setup guide box** | Shows the current step, for example Step 1 of 6: AI Models. |
+| **Next: \<page>** | Moves on to the next page of the setup guide. |
+| **Skip the guide** | Ends the setup guide. |
+| **Page guide window** | Explains the page step by step with **Back** and **Next**. The dots show your place. |
+| **Minimise** | Docks the page guide at the bottom right so you can work on the page. Click the expand icon to open it again. |
+| **Close (×)** | Closes the page guide. |
+| **Page guides switch** | When off, guides stay closed. Switch it on to see them again. The same switch is at the bottom of the sidebar once the setup guide has ended. |
+
+:::tip
+
+The guide window may cover part of the page. Minimise it, set up what is needed on the page, then open it again and carry on.
+
+:::
+
+### The status bar
+
+The status bar at the bottom of every system page shows the health of the device at a glance. Hover a value to read what it means.
+
+| Item | Meaning |
+|---|---|
+| **CPU** | Processor use since the previous sample. |
+| **RAM** | Memory in use. |
+| **CPU°** | CPU temperature. The board slows down when it gets hot. |
+| **NPU°** | Temperature of the Hailo accelerator. |
+| **MODELS** | The number of cameras running AI on the accelerator right now. |
+| **FPS** | Frames a second the detection app is actually managing. |
+| **State** | Shown at the right end, for example ANALYSING while detection is running. |
 
 ---
 
-**Source:** IRIV EdgeAI Studio User Manual, Rev 1.0 (Draft), Cytron.
+**Source:** IRIV EdgeAI Studio User Manual, Rev 1.5 (Draft), Cytron. Written from IRIV EdgeAI Studio version 1.0.16; screens and wording may change in later versions.

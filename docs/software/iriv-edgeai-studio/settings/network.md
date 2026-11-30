@@ -7,102 +7,85 @@ description: "IRIV EdgeAI Studio network settings: Wi-Fi and hotspot, fixed IP o
 
 # Network
 
-Wi-Fi, hotspot, Ethernet addresses, the dashboard port, the device name and HTTPS.
-
-## Wi-Fi and Hotspot
-
-Go to **Settings > Network**. The top of the page has two cards.
-
-1. **Wi-Fi Connection** - Switch Wi-Fi on to join your site's Wi-Fi network instead of using the device hotspot.
-
-    - **Status** - shows the current mode, e.g. Off · device hotspot is on.
-
-    - **No restart** - the switch happens straight away, with no reboot.
-
-    ![Wi-Fi switch](/img/software/iriv-edgeai-studio/image27.webp)
-
-2. **Device Hotspot** - The device broadcasts its own Wi-Fi so a computer or phone can connect to it directly. A new device starts with its hotspot on.
-
-    - **Network Name** - the name computers and phones see when connecting.
-    - **Password** - at least 8 characters. Change the default password on first setup.
-    - **Save Hotspot Settings / Turn Off Hotspot** - save the new name and password, or switch the hotspot off.
-
-    ![Hotspot name and password](/img/software/iriv-edgeai-studio/image154.webp)
-
-    After saving, the hotspot restarts and connected devices must reconnect with the new details.
-
-3. **Reset Hotspot Settings** - Forgets every saved Wi-Fi network and brings back the original setup hotspot (`iriv-<id>`). Ethernet is not affected.
-
-## Fixed IP Address on Ethernet
-
-Each Ethernet port (eth0 and eth1) has its own card. This example gives eth0 a fixed IP address.
-
-![Ethernet card with DHCP off and a fixed IP address](/img/software/iriv-edgeai-studio/image20.webp)
-
-1. **Obtain IP Address Automatically (DHCP)** - Switch DHCP off to set a fixed IP address. Settings for a port without a cable are applied when a cable is connected, with no reboot.
-
-2. **IP Address and Subnet Mask** - Enter the fixed IP address and subnet mask. Test checks that no other device already uses the address.
-
-3. **Advanced Network Settings**
-
-    - **Default Gateway (Optional)** - leave it blank on a machine-only network (PLC, Modbus, cameras).
-
-    - **Preferred / Alternate DNS Server** - optional; leave both blank to use the network-provided DNS.
-
-4. **Network Routing Notice** - If the other port already has a working route to the internet, it keeps the internet and this port becomes the fallback.
-
-5. **Save Network Settings** - Saves the settings for this port.
-
-## Dashboard Access and Device Name
-
-Scroll down to the second Ethernet port, Dashboard Access and Device Name.
-
-![Second Ethernet port, Dashboard Access and Device Name](/img/software/iriv-edgeai-studio/image124.webp)
-
-1. **Ethernet Connection 2 (eth1)**
-
-    - **Internet** - this badge marks the port that carries the internet.
-
-    - **You Are Connected Through This Port** - changing this port may drop the page you are using.
-
-    - **DHCP** - on by default; shows the current lease and the DNS servers in use.
-
-2. **Dashboard Access**
-
-    - **Standard Web Access (Port 80)** - one address for the dashboard and its systems, with no port number.
-
-    - **Custom Port** - lets you choose another port.
-
-    Click **Apply Access Settings** to save the choice.
-
-3. **Device Name** - Set a unique hostname (letters, numbers and hyphens), then click Save Device Name. It takes effect after the device restarts, and the device can then be reached at `<hostname>.local`.
+Go to Settings > Network to connect the device to your network, set its addresses and name, and see its secure addresses.
 
 :::note
 
-Give each IRIV on the same network its own hostname. If the name is already used, the device answers on a different one instead, e.g. irivstudio-2.local.
+Changing network settings may disconnect your current session. If possible, set up the network through a wired Ethernet connection.
 
 :::
 
-## Secure Connection (HTTPS)
+![Network: Wi-Fi Connection and Device Hotspot](/img/software/iriv-edgeai-studio/manual/set-network-1.webp)
 
-Scroll down to Secure Connection (HTTPS) to encrypt the connection between your browser and the device.
+*Figure 1: Network: Wi-Fi Connection and Device Hotspot*
 
-![Secure Connection (HTTPS) card](/img/software/iriv-edgeai-studio/image136.webp)
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Wi-Fi Connection** | Switch it on to join an existing Wi-Fi network instead of using the device hotspot. |
+| 2 | **Device Hotspot** | Lets phones and computers connect directly to the device. A new device starts with its hotspot on. |
+| 3 | **Network name (SSID)** | The Wi-Fi name shown when connecting to this device. |
+| 4 | **Hotspot password** | At least 8 characters. |
+| 5 | **Hotspot IP address** | Devices on the hotspot open the device at this address and get addresses in the same range. The default is 10.42.0.1. |
+| 6 | **Save Changes / Reset Settings** | Save the new details, or bring back the original hotspot settings. |
+| 7 | **Refresh** | Reloads the network status. |
 
-1. **HTTPS Switch** - Turns HTTPS on (ports 443 and 8443). HTTP keeps working as before.
+After saving, connected devices must reconnect with the new details.
 
-2. **Current Dashboard Addresses** - The HTTPS addresses you can open the dashboard at.
+## Ethernet ports
 
-3. **Certificate Buttons**
+Each Ethernet port (eth0 and eth1) has its own card.
 
-    - **Download Root Certificate** - install it on each computer or phone to stop the browser's security warning (.cer for Windows and Android).
+![Network: Ethernet Connections](/img/software/iriv-edgeai-studio/manual/set-network-2.webp)
 
-    - **Copy Certificate Fingerprint** - copy the fingerprint to check it before trusting the certificate.
+*Figure 2: Network: Ethernet Connections*
 
-4. **How to Trust It and Certificate Details** - Expand these for steps to trust the certificate and for its details, including the fingerprint.
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Ethernet Connection 1 (eth0)** | Shows **Not connected** when no cable is detected. Saved settings apply when a cable is connected, with no reboot. |
+| 2 | **Ethernet Connection 2 (eth1)** | Shows **Connected**. **You Are Connected Through This Port** warns that changing this port may drop the page you are using. |
+| 3 | **Automatic IP address (DHCP)** | On by default. Switch it off to set a fixed IP address. |
+| 4 | **Current IP address** | The address the port has now. |
+| 5 | **Advanced Network Settings** | Expand it for the fixed IP address, subnet mask, gateway and DNS servers. |
+| 6 | **Save Network Settings** | Saves the settings of this port. |
 
-5. **Redirect HTTP to HTTPS** - Sends dashboard pages opened over HTTP to the HTTPS address. Off by default; turn it on only after your computers trust the certificate.
+## Advanced network settings
+
+Expand **Advanced Network Settings** on an Ethernet card to give the port a fixed address. Switch **Automatic IP address (DHCP)** off first.
+
+![Advanced Network Settings](/img/software/iriv-edgeai-studio/manual/x-net-advanced.webp)
+
+*Figure 3: Advanced Network Settings*
+
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **IP address** | The fixed address of the port. It is used when DHCP is off. |
+| 2 | **Test** | Checks that no other device already uses the address. |
+| 3 | **Subnet mask** | For example 255.255.255.0, which is /24. |
+| 4 | **Default gateway (optional)** | Leave it blank on a machine-only network, such as one with only a PLC and cameras. |
+| 5 | **Preferred / Alternate DNS server** | Optional. |
+| 6 | **Save Network Settings** | Saves the settings of this port. |
+
+## Device name and secure connection {#dashboard-access-and-device-name}
+
+![Network: Device Name and Secure Connection (HTTPS)](/img/software/iriv-edgeai-studio/manual/set-network-3.webp)
+
+*Figure 4: Network: Device Name and Secure Connection (HTTPS)*
+
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Device hostname** | A name that is easy to recognise on your network. Use letters, numbers and hyphens, with no spaces. |
+| 2 | **Your device address** | The device can be reached at \<hostname>.local. A new name takes effect after the device restarts. |
+| 3 | **Device Name Already in Use** | Appears when another device on the network uses the same name. This device then answers on a different name, for example iriv-edgeai-studio-2.local. Choose a different name to avoid conflicts. |
+| 4 | **Save Device Name** | Saves the hostname. |
+| 5 | **Secure Connection (HTTPS)** | Shows that the connection is encrypted. Pages opened over HTTP are sent to HTTPS automatically. |
+| 6 | **Dashboard addresses** | Every address the device can be opened at, each with a copy button. |
+
+:::note
+
+Give each IRIV on the same network its own hostname.
+
+:::
 
 ---
 
-**Source:** IRIV EdgeAI Studio User Manual, Rev 1.0 (Draft), Cytron.
+**Source:** IRIV EdgeAI Studio User Manual, Rev 1.5 (Draft), Cytron. Written from IRIV EdgeAI Studio version 1.0.16; screens and wording may change in later versions.

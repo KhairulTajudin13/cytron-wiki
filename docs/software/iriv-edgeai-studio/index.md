@@ -15,7 +15,7 @@ IRIV EdgeAI Studio runs on the **IRIV EdgeAI CM5** (with its Hailo AI HAT+ and a
 ![IRIV EdgeAI Studio, an all-in-one AI vision platform](/img/software/iriv-edgeai-studio/image142.webp)
 
 :::info Draft manual
-These pages follow the **IRIV EdgeAI Studio User Manual, Rev 1.0 (Draft)**. Screens and wording may change as the software is updated. Older screenshots may still show the earlier name "IRIV Vision Studio".
+The User Manual pages follow the **IRIV EdgeAI Studio User Manual, Rev 1.5 (Draft)**, written from software version 1.0.16. The Getting Started and Tutorials pages still follow Rev 1.0. Screens and wording may change as the software is updated. Older screenshots may still show the earlier name "IRIV Vision Studio".
 :::
 
 ## How It Works
@@ -96,8 +96,12 @@ Every IRIV EdgeAI Studio project, called a **system**, is built from three thing
 | [Workflow and Nodes](./workflow.md) | Node palette, main nodes, example workflows |
 | [System Control and Dashboard](./run-and-dashboard.md) | Start/stop, Detection, Snap, Record, Autostart, Dashboard, Live Preview |
 | [Analytics and Footage](./analytics-and-footage.md) | History, charts, logs, CSV, captured photos and clips |
+| [Events Log and System Log](./logs.md) | Alerts, violations and what the device has been doing |
+| [Dashboard and Analytics](./dashboard-and-analytics/index.md) | Step-by-step guide: cards and charts from the Workflow to the page, every chart type, colours, new Analytics pages, snapshots by name and camera |
+| [Node Reference](./node-reference/index.md) | Every Workflow node with its inputs, outputs and settings |
 | [Database and Dataset](./database-and-dataset.md) | Tables, SQL Playground, dataset capture for training |
 | [Performance](./performance.md) | CPU, RAM, storage, temperatures, NPU load, FPS |
+| [Device Health and Hardware](./device-health-and-hardware.md) | The About page health cards and the Live Hardware Guide |
 | [Settings](./settings/accounts.md) | Accounts, data retention, Board I/O, front panel, network, HTTPS, email, Telegram, MQTT |
 | [Troubleshooting](./troubleshooting.md) | Common problems and fixes |
 

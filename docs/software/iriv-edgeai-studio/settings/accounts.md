@@ -7,79 +7,120 @@ description: "Manage IRIV EdgeAI Studio user accounts, roles, systems access and
 
 # Accounts, Roles and Sessions
 
-Device settings apply to the whole IRIV, not one system. Open **Settings** from the main sidebar. Only the master account can change most of them.
+Go to Settings > Accounts to manage who can sign in and what they can open. The page has four tabs: **Users**, **Roles**, **Login Sessions** and **Activity Log**.
 
-## Accounts
+## Users
 
-Go to **Settings > Accounts** to manage who can sign in and what they can open.
+![Accounts: Users](/img/software/iriv-edgeai-studio/manual/set-users.webp)
 
-![Accounts page](/img/software/iriv-edgeai-studio/image44.webp)
+*Figure 1: Accounts: Users*
 
-The Accounts page consists of several sections that you should be familiar with.
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Settings menu** | Accounts, System, Data Retention, Network, MQTT Broker, Email, Telegram, Board I/O and Front Panel. |
+| 2 | **Tabs** | Users, Roles, Login Sessions and Activity Log. |
+| 3 | **Search users / Add User** | Find an account by name, or add a user. |
+| 4 | **User list** | Every account. The master (Master Admin) opens every system and cannot be frozen or deleted. |
+| 5 | **Account buttons** | **Change Username**, **Change Password** and **Add Email Address**. |
+| 6 | **System Access / Account Activity** | Which systems the account can open, and a record of what the account has done. |
 
-1. **Settings Menu** - Open the device settings from the main sidebar.
+## Adding a user
 
-2. **Accounts Tab** - The first of the Settings tabs.
+Click **Add User**.
 
-3. **Sub-tabs** - Accounts, Roles, Sessions and All Activities.
+![Add User](/img/software/iriv-edgeai-studio/manual/x-adduser.webp)
 
-4. **Account List**
+*Figure 2: Add User*
 
-    - **Search accounts** - find an account by name.
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Username** | The name the user signs in with. |
+| 2 | **Email** | Optional; used to reset a forgotten password. |
+| 3 | **Password** | At least 8 characters. |
+| 4 | **Role** | Engineer, Operator, Viewer, or a role of your own. |
+| 5 | **Account Type** | **User** opens only the systems it is granted. **Admin** is chosen here, not as a role. |
+| 6 | **System Access** | Tick **All Systems**, or tick each system the user may open. |
+| 7 | **Add User** | Creates the account. |
 
-    - **+ New account** - click to add a user.
+## Changing a password
 
-    - **master** - the administrator; it opens every system and cannot be frozen or deleted.
+Select the account and click **Change Password**.
 
-5. **Account Buttons**
+![Change Password](/img/software/iriv-edgeai-studio/manual/x-changepw.webp)
 
-    - **Change username** - rename the account.
-    - **Change password** - the master can change any account's password.
-    - **Change email** - set a new email address.
-    - **Remove email** - remove the email (Set email if it has none).
+*Figure 3: Change Password*
 
-    ![Account buttons](/img/software/iriv-edgeai-studio/image191.webp)
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Current password** | Your present password. |
+| 2 | **New password** | At least 8 characters. |
+| 3 | **Confirm new password** | The new password again. |
+| 4 | **Change Password** | Saves it. You stay signed in on this browser; every other browser signed in as you is signed out. |
 
-6. **Systems Access and Activity**
+**Change Username** renames the account, and **Add Email Address** adds a recovery address. The **Account Activity** tab lists what the selected account has done.
 
-    - **Systems access** - only the master ticks which systems each account can view or edit.
+![Account Activity](/img/software/iriv-edgeai-studio/manual/x-account-activity.webp)
 
-    - **Activity** - a record of what the selected account has done.
+*Figure 4: Account Activity*
 
 ## Roles
 
-![Roles tab](/img/software/iriv-edgeai-studio/image86.webp)
+![Accounts: Roles](/img/software/iriv-edgeai-studio/manual/set-roles.webp)
 
-1. **Roles Sub-tab** - Assign a role to describe each account.
+*Figure 5: Accounts: Roles*
 
-2. **Add role** - Create your own role.
-
-3. **Built-in Roles** - engineer, operator and viewer are always available; each shows how many accounts use it.
-
-:::note
-
-A role is only a label. Which accounts can open is determined by their Systems access list. Admin is a tier, set on the account itself.
-
-:::
-
-## Sessions
-
-![Sessions tab](/img/software/iriv-edgeai-studio/image127.webp)
-
-1. **Sessions Sub-tab** - Lists every live sign-in on the device.
-
-2. **Sign out other sessions** - Ends all sessions except your own.
-
-3. **Session List** - Account, browser, operating system, IP address and when it was last active.
-
-4. **Revoke** - Click to sign out that session everywhere it is open.
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Roles tab** | Roles are labels for your users. |
+| 2 | **Create Role** | Adds a role of your own. |
+| 3 | **Admin note** | Admin is not a role: choose it as the Account Type on the user. |
+| 4 | **Built-in roles** | **Engineer** (technical and setup work), **Operator** (runs and watches the systems) and **Viewer** (looks only). Each shows how many users have it. |
 
 :::note
 
-A sign-in stays signed in until it is revoked, unless auto logout is turned on under [Settings > System](./system-and-data-retention.md).
+A role is only a label. What an account can open is set by its System Access list.
 
 :::
+
+## Creating a role
+
+Click **Create Role**.
+
+![Create a Role](/img/software/iriv-edgeai-studio/manual/x-createrole.webp)
+
+*Figure 6: Create a Role*
+
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Role name** | Letters, numbers, spaces, - and _, up to 30 characters. It is stored in lower case. |
+| 2 | **Create Role** | Adds the role. Click the bin beside a role to delete it. |
+
+## Login Sessions
+
+![Accounts: Login Sessions](/img/software/iriv-edgeai-studio/manual/set-sessions.webp)
+
+*Figure 7: Accounts: Login Sessions*
+
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Login Sessions tab** | The devices signed in to this box. |
+| 2 | **Limits** | At most 10 devices per account; a device is removed after 30 days idle; and whether auto sign-out is on. |
+| 3 | **Sign Out Other Sessions / Remove Other Devices** | Ends every session except your own. |
+| 4 | **This device** | The browser you are using now. Each device shows its browser, operating system, address and when it was last active. |
+| 5 | **Remove** | Signs that device out. |
+
+## Activity Log
+
+![Accounts: Activity Log](/img/software/iriv-edgeai-studio/manual/set-activity.webp)
+
+*Figure 8: Accounts: Activity Log*
+
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Activity Log tab** | Sign-ins, failed login attempts and recorded changes made by users on this device. |
+| 2 | **Activities** | The newest first, with the time, the user, what was done and from which address. |
+| 3 | **Pages** | Choose how many rows per page and move between pages. |
 
 ---
 
-**Source:** IRIV EdgeAI Studio User Manual, Rev 1.0 (Draft), Cytron.
+**Source:** IRIV EdgeAI Studio User Manual, Rev 1.5 (Draft), Cytron. Written from IRIV EdgeAI Studio version 1.0.16; screens and wording may change in later versions.

@@ -19,7 +19,7 @@ Common problems in IRIV EdgeAI Studio and how to fix them. If a whole system sto
 
 ### "Your connection is not private"
 
-This warning is expected with the device's self-signed certificate. Check that the address is your IRIV's, then click **Advanced > Proceed**. To remove the warning for good, install the device's root certificate on each computer ([Secure Connection (HTTPS)](./settings/network.md#secure-connection-https)).
+This warning is expected with the device's self-signed certificate. Check that the address is your IRIV's, then click **Advanced > Proceed**. To remove the warning for good, install the device's root certificate on each computer ([Secure Connection (HTTPS)](./settings/network.md#dashboard-access-and-device-name)).
 
 ### Forgot the master password
 

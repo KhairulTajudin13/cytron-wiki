@@ -7,162 +7,203 @@ description: "Add USB, RTSP/IP, GigE or video sources in IRIV EdgeAI Studio, set
 
 # Camera Setup and Zones
 
-Add the camera for a system and draw the zones and lines the workflow uses. Detection cannot start until the system has a camera source.
+Go to AI Configuration > Camera Setup. Connect your camera here, and draw the zones your workflow watches on the same page.
 
-## The Camera Setup Page
+![Camera Setup Page](/img/software/iriv-edgeai-studio/manual/camera-page.webp)
 
-Go to **AI Configuration > Camera Setup**.
-
-![Camera Setup page](/img/software/iriv-edgeai-studio/image74.webp)
+*Figure 1: Camera Setup Page*
 
 The Camera Setup page consists of several sections that you should be familiar with.
 
-1. **Top Buttons**
-
-    - **Undo / Redo** - undoes or redoes your last change.
-
-    - **Discard** - throws away unsaved changes.
-
-    - **Save all** - saves the cameras, zones and lines.
-
-    - **Workflow** - goes to the Workflow page.
-
-2. **Status Strip**
-
-    - **Live View** - shows whether the camera is Live or Stopped.
-
-    - **Model** - the model the camera is running (e.g. hailo · yolov8n).
-
-    - **Camera Setting** - opens the settings of the camera.
-
-    - **Snapshots / Clips** - open the photos and clips the system has captured.
-
-3. **Drawing Toolbar**
-
-    - **Box, Circle, Polygon** - draw areas (zones) on the picture.
-
-    - **Line** - draws a counting line with an arrow showing the “in” direction.
-
-    - **Start / Stop** - starts or pauses the camera preview (right side of the toolbar).
-
-4. **Live Video** - Shows the camera picture; each detection has a box, ID, class and confidence (e.g. #725 person 55%).
-
-5. **Cameras** - Every camera on this system; the count (e.g. 1 out of 4) shows the slots used. Click + Add camera to add one.
-
-![Camera entry with on/off, settings and remove buttons](/img/software/iriv-edgeai-studio/image40.webp)
-
-- **(1) On/Off** - switches the camera on or off.
-
-- **(2) Settings** - opens the camera settings.
-
-- **(3) Remove** - removes the camera from the system.
-
-6. **Zones** - Every zone and line drawn on the picture, with its type (area or line) and a tick box to switch it on or off.
-
-7. **Overlay** - Adds extra drawings on top of the video if needed: Add link line, Add guard zone or Add motion tracking.
-
-## Add a Camera
-
-Follow the numbers below to connect a camera.
-
-![Add a camera window](/img/software/iriv-edgeai-studio/image96.webp)
-
-1. **Add a camera** - Click Add a camera (or + Add camera in the Cameras panel).
-
-2. **Source** - Choose the source tab: USB, Depth (3D), RTSP / IP, GigE or Video / Image (a video file or picture, useful for testing).
-
-3. **Select the camera** - Pick your camera from the list; click the rescan button after plugging a camera in.
-
-4. **Quality** - Runs at the AI's working size (640×480) by default; turn on High resolution only if you need more detail.
-
-5. **Frame rate** - Choose the FPS, or click Ask the camera to read its native rate.
-
-6. **Preview snapshot** - Grabs a still image to check the picture before adding the camera.
-
-7. **Add camera** - Click to finish.
-
-## Draw Zones and Lines
-
-Use **Box**, **Circle** or **Polygon** for an area (for example a queue or a restricted area) and **Line** for a counting line across a doorway or driveway. Object detection does not need a zone: with none drawn, the model watches the whole view.
-
-Follow the numbers below to draw and save a line.
-
-![Drawing a counting line](/img/software/iriv-edgeai-studio/image87.webp)
-
-1. **Line** - Select the Line tool in the drawing toolbar.
-
-2. **Draw the line** - Click one side of the doorway or walkway, then the other. The arrow shows the “in” direction.
-
-3. **Check the Zones panel** - The line appears in the Zones panel with type line; make sure it is ticked on.
-
-4. **Save all** - Click Save all to save your zones and lines.
-
-### Zone settings
-
-Click a zone or line in the **Zones** panel to change its settings, then click **Save** on the zone and **Save all**.
-
-- **Detected when** - when an object counts as inside an area: **box touches zone** (default), **feet in zone**, **middle point in zone** or **whole box inside**. Use **middle point in zone** for parking bays so a car partly over the line is not counted.
-- **Line settings** - a line has its own **Detected when** (feet at the line by default), a **Line type** (for example *in one way, out the other*), a **Flip direction** button to swap the IN side, and a **Crossing threshold**.
-- **Enabled** - untick to switch the zone off without deleting it. **Duplicate** and **Delete** are on the same panel.
-
-![Zone settings: Detected when options](/img/software/iriv-edgeai-studio/image36.webp)
-
-Name each zone clearly (for example *Entrance Line* or *Zone 1A*): the workflow's **Zone Filter** nodes pick zones by name.
-
-## Camera Settings
-
-Click Camera Setting (or the settings button of the camera) to edit the camera. The example below is an RTSP / IP camera.
-
-![Camera settings for an RTSP / IP camera](/img/software/iriv-edgeai-studio/image175.webp)
-
-1. **Source tab** - The source type of the camera (USB, RTSP / IP, GigE or Video / Image).
-
-2. **Camera IP Address or Stream URL** - Enter the camera's IP address, or a full RTSP URL which is used as-is.
-
-3. **Login Credentials (optional)** - Username, password and port (554 by default); only needed if the camera requires them.
-
-4. **Video Stream** - Choose the stream used for detection; the stream path fills in automatically.
-
-![Video Stream brand presets](/img/software/iriv-edgeai-studio/image64.webp)
-
-- **(1) Brand presets** - main stream or lighter sub-stream for TP-Link / Tapo, Hikvision / Hilook and Dahua / Amcrest.
-
-- **(2) Custom** - if your camera is not listed, choose Custom and type its stream path.
-
-- **(3) Reset** - resets the Video Stream choice.
-
-### Quality
-
-Scroll down to Quality to change the picture size and frame rate.
-
-![Quality: high resolution, resolution and frame rate](/img/software/iriv-edgeai-studio/image140.webp)
-
-- **(1) High Resolution** - turn on for more image detail; this may increase processing load.
-
-- **(2) Resolution** - choose the resolution (e.g. 1280×720 camera max).
-
-- **(3) Frame rate** - for an RTSP camera, the rate is set on the camera itself.
-
-### Detection box display
-
-Choose how detection boxes are shown, then click Apply Settings.
-
-![Detection Box Display options](/img/software/iriv-edgeai-studio/image41.webp)
-
-- **(1) Draw boxes in the browser** - standard accuracy and low CPU usage; boxes may appear slightly delayed during fast movement.
-
-- **(2) Video Visibility** - under Draw boxes in the browser: turn on Show video only when an object is detected to hide the live video until something is detected. It is only available with Draw boxes in the browser; if the system embeds boxes, click Switch to Draw Boxes in the Browser to use it.
-
-- **(3) Embed boxes in the video** - high accuracy, may impact CPU usage; boxes appear directly in the video and stay visible in other video players.
-
-Snapshots and recorded clips keep their boxes either way. Click **Apply Settings** to save.
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Top buttons** | **Undo / Redo**, **Discard** (drops unsaved changes), **Save all** (saves the cameras, zones and lines) and **Workflow** (goes to the next page). |
+| 2 | **Status strip** | **Live View** (Live or Stopped), the model in use, **Camera Setting**, and the **Snapshots** and **Clips** switches. |
+| 3 | **Drawing toolbar** | The Status button, then **Box**, **Circle**, **Polygon** and **Line**. |
+| 4 | **Start / Stop** | Starts or stops AI detection. The picture stays black until detection runs. |
+| 5 | **Live video** | The camera picture. Each detection has a box, ID, class and confidence, for example #55 person 88%. |
+| 6 | **Cameras** | Every camera on this system, with its status. |
+| 7 | **+ Add camera** | Adds a camera. The count below, for example 1 out of 4, shows the camera slots in use. |
+| 8 | **Zones** | Every zone and line drawn on the picture, with its kind (area or line) and a tick box to switch it on or off. |
+
+![Camera Row Buttons](/img/software/iriv-edgeai-studio/manual/camera-row.webp)
+
+*Figure 2: Camera Row Buttons*
+
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **On / Off** | Switches the camera on or off. |
+| 2 | **Settings** | Opens the camera settings. |
+| 3 | **Remove** | Removes the camera from the system. |
 
 :::warning
 
-Zones are attached to their camera. Removing the camera removes its zones and breaks the workflow nodes that use them.
+Zones belong to their camera. Removing the camera removes its zones and breaks the workflow nodes that use them.
 
 :::
 
+## Adding a camera {#add-a-camera}
+
+Click **+ Add camera**. The **Add a camera** window opens. First pick the kind of device with the tabs at the top: **USB**, **RTSP / IP**, **GigE** or **Video / Image**.
+
+![Add a Camera: USB](/img/software/iriv-edgeai-studio/manual/addcam-usb.webp)
+
+*Figure 3: Add a Camera: USB*
+
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Source tabs** | USB, RTSP / IP, GigE or Video / Image. |
+| 2 | **Select a camera** | Open the list and choose your USB camera. |
+| 3 | **Rescan** | Click it after plugging a camera in if none is listed. |
+| 4 | **High Resolution** | Gives more image detail but more processing load. Left off, the camera runs at 640×480, the AI’s working size, which is enough for most detection. |
+| 5 | **Check Camera Capabilities** | Lists the resolutions and frame rates this camera supports. |
+| 6 | **Detection Box Display** | How the detection boxes are drawn (see below). |
+
+![Add a Camera: RTSP / IP](/img/software/iriv-edgeai-studio/manual/addcam-rtsp.webp)
+
+*Figure 4: Add a Camera: RTSP / IP*
+
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **RTSP / IP** | Select this tab for a network camera. |
+| 2 | **Scan list** | Choose a camera found on the network, or type its address below. |
+| 3 | **Camera IP Address or Stream URL** | Enter the camera’s IP address, or a full URL such as rtsp://192.168.1.68:554/stream1, which is used as-is. |
+| 4 | **Login Credentials (optional)** | Username, password and port (554 by default); only needed if the camera requires them. |
+| 5 | **Video Stream** | The stream used for detection. Presets are provided for TP-Link / Tapo, Hikvision / Hilook and Dahua / Amcrest, each with a main stream and a lighter sub-stream. **Reset** clears the choice. |
+| 6 | **Stream path** | Filled in from the preset. If your camera is not listed, choose **Custom** and type its stream path. |
+
+For a **GigE** camera, the device looks for GigE Vision cameras on the network by itself. Choose the camera, then set **Exposure** and **Gain** (Auto, Auto once or Manual) and **Sensor binning** (Off, 2×2 or 4×4).
+
+![Add a Camera: Video / Image](/img/software/iriv-edgeai-studio/manual/addcam-video.webp)
+
+*Figure 5: Add a Camera: Video / Image*
+
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Video / Image** | Select this tab to run detection on a recorded video or an image, exactly as it runs on a camera. |
+| 2 | **File list** | Choose a file already on the device, such as the test video of the template. |
+| 3 | **Refresh** | Reloads the file list. |
+| 4 | **Upload** | Drag a video or image here, or click to choose one. Uploaded files appear in the list above. |
+| 5 | **Show** | Plays the chosen file. |
+
+Scroll down in the window to finish.
+
+![Add a Camera: Quality, Box Display and Buttons](/img/software/iriv-edgeai-studio/manual/addcam-bottom.webp)
+
+*Figure 6: Add a Camera: Quality, Box Display and Buttons*
+
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **High Resolution** | Switch on for more image detail. |
+| 2 | **Check Camera Capabilities** | Lists what the camera supports. |
+| 3 | **Draw boxes in the browser** | Standard accuracy and low CPU usage; boxes may appear slightly delayed during fast movement. |
+| 4 | **Video Visibility** | **Show video only when an object is detected** hides the live video until something is detected. It needs boxes drawn in the browser; click **Switch to Draw Boxes in the Browser** if the system embeds them. |
+| 5 | **Embed boxes in the video** | High accuracy, may impact CPU usage; boxes appear in the video itself and stay visible in other video players. |
+| 6 | **Preview Snapshot** | Grabs a still picture to check the camera first. |
+| 7 | **Cancel** | Closes the window without adding. |
+| 8 | **Add camera** | Adds the camera to the system. |
+
+:::note
+
+Snapshots and recorded clips keep their boxes whichever box display is chosen.
+
+:::
+
+After adding, switch the camera on with the toggle on its row. Its status changes to **Live** once the picture is working. Click **Camera Setting** (or the settings button on the camera row) to open the same form again and edit the camera.
+
+## Drawing zones and lines
+
+With the picture showing, choose a drawing tool above it and draw on the picture.
+
+![Status Strip and Drawing Toolbar](/img/software/iriv-edgeai-studio/manual/camera-toolbar.webp)
+
+*Figure 7: Status Strip and Drawing Toolbar*
+
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Live View** | Shows Live while detection is running and Stopped when it is not. |
+| 2 | **Model** | The detector and model the camera is running, for example hailo · yolov8s. |
+| 3 | **Camera Setting** | Reopens the camera settings. |
+| 4 | **Snapshots / Clips** | Switches that allow this system to save snapshots and video clips. |
+| 5 | **Status button** | Choose what is written on the picture: the Model, the Camera, the Hailo FPS and the Camera FPS. |
+| 6 | **Box, Circle, Polygon, Line** | Draw an area, or a line to count crossings. |
+| 7 | **Stop / Start** | Stops or starts AI detection. |
+| 8 | **Counting line** | A line drawn on the picture; the arrow shows the “in” direction. |
+| 9 | **FPS** | The Hailo (AI) and camera frame rates. |
+
+1. Click **Line** in the drawing toolbar.
+2. Draw the line across the doorway or walkway. The arrow shows the “in” direction.
+3. Check the **Zones** panel: the line is listed with the kind **line**. Make sure it is ticked on.
+4. Click **Save all** to save your zones and lines.
+
+:::note
+
+Each zone you keep is listed with its camera and its kind (area or line). Counters and alerts on the Workflow use these zones.
+
+:::
+
+## Zone and line settings {#zone-settings}
+
+Click a zone or line in the **Zones** panel to open its settings. The selected line shows a handle at each end on the picture; drag a handle to move that end.
+
+![Selected Line on the Picture](/img/software/iriv-edgeai-studio/manual/x-zone-line.webp)
+
+*Figure 8: Selected Line on the Picture*
+
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Line** | The selected line, with a handle at each end and an arrow that points at the IN side. |
+
+![Line Settings](/img/software/iriv-edgeai-studio/manual/x-zone-settings.webp)
+
+*Figure 9: Line Settings*
+
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Zone colour** | The colour of the zone on the picture. |
+| 2 | **Name** | The name of the zone, for example Line 1. The badge beside it shows the kind: line or area. |
+| 3 | **Detected when** | Which part of the object must reach the line: **feet at the line** (default), **middle point at the line** or **box touches the line**. |
+| 4 | **Line type** | **Normal line** counts every crossing. **Line with face** counts in one way and out the other. |
+| 5 | **Flip direction** | Swaps which side counts as IN. |
+| 6 | **Crossing threshold** | How far past the line an object must move before it counts as having crossed, as a percentage of the picture width. Raise it if one person hovering on the line is counted in and out; lower it if short steps over the line are missed. |
+| 7 | **enabled** | Untick to switch the zone off without deleting it. |
+| 8 | **Save / Duplicate / Delete** | Save the changes to this zone, make a copy of it, or remove it. |
+| 9 | **Variable name** | The name of the zone inside the system, with a copy button. |
+| 10 | **Workflow nodes** | How many workflow nodes use this zone. |
+
+:::note
+
+Two frames on the far side of the line are always required before a crossing is counted.
+
+:::
+
+## Snapshots, clips and the status box
+
+**Snapshots** and **Clips** in the status strip are switches. They decide whether this system is allowed to save snapshots and video clips. Hover a button to read its state, for example “Snapshots are NOT saved - click to allow”. After a change, a message confirms that the capture setting was updated; the app applies it within a few seconds.
+
+Click the **Status** button (three lines) beside the drawing tools to choose what is written on the camera picture.
+
+![Status Box](/img/software/iriv-edgeai-studio/manual/x-statusbox.webp)
+
+*Figure 10: Status Box*
+
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Status button** | Opens the status box. |
+| 2 | **Status box** | Click **Model**, **Camera**, **Hailo FPS** or **Camera FPS** to show or hide each item on the picture. A green item is shown. |
+
+## Camera Setup buttons and shortcuts
+
+| Button | What it does |
+|---|---|
+| **Undo / Redo** | Ctrl+Z / Ctrl+Shift+Z. |
+| **Discard** | Drops every unsaved change. |
+| **Save all** | Saves every zone (Ctrl+S). |
+| **Model chip** | Shows the detector and model. Change it on the AI Models page. |
+| **Camera Setting** | Opens the settings of the selected camera: its source, brightness, exposure and whatever else the camera offers. |
+| **Camera switch** | Active: the camera runs when detection starts. Click to deactivate it; its settings are kept. |
+| **Remove (×)** | Removes the camera from the system. |
+
 ---
 
-**Source:** IRIV EdgeAI Studio User Manual, Rev 1.0 (Draft), Cytron.
+**Source:** IRIV EdgeAI Studio User Manual, Rev 1.5 (Draft), Cytron. Written from IRIV EdgeAI Studio version 1.0.16; screens and wording may change in later versions.
