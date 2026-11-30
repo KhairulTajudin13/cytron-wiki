@@ -22,7 +22,7 @@ IRIV EdgeAI Studio ships with an **AI People Counting** system that already has 
 | Computer on the same network | Any browser (you can open the studio by the board’s IP address) |
 | A spot to film               | A doorway or corridor where people walk across one line         |
 
-Before you start, set up the IRIV and sign in: see [Getting Started](../getting-started.md).
+Before you start, set up the IRIV and sign in: see [Connect and Sign In](../connect-and-sign-in.md).
 
 :::tip
 

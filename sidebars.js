@@ -4,14 +4,14 @@
  * - Each product, the kits and each software package has its own sidebar below.
  * - A page shows the sidebar that lists it. A new page must be added to the right sidebar here,
  *   or it will show with no sidebar at all.
- * - The overview pages (docs/products/index, docs/software/index) are in no sidebar on purpose:
- *   they are the lists a reader comes back to with the "All products" / "All software" link.
+ * - The "Back to home" link at the top of each sidebar goes to the top of the home page.
+ * - The overview pages (docs/products/index, docs/software/index) are in no sidebar on purpose.
  */
 
 // @ts-check
 
 /** A link at the top of a sidebar that leads back to the full list. */
-const back = (label, href) => ({ type: "link", label: `← ${label}`, href });
+const back = (label, href) => ({ type: "link", label: `← ${label}`, href, className: "sidebar-back" });
 
 /** A product's pages under its own name. The name links to the product's overview page. */
 const product = (label, id, items) => ({
@@ -25,7 +25,7 @@ const product = (label, id, items) => ({
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 const sidebars = {
   picontrolSidebar: [
-    back("All products", "/docs/products/"),
+    back("Back to home", "/"),
     product("IRIV PiControl", "products/iriv-picontrol/index", [
       "products/iriv-picontrol/getting-started",
       "products/iriv-picontrol/cm5-version",
@@ -56,7 +56,7 @@ const sidebars = {
   ],
 
   ioControllerSidebar: [
-    back("All products", "/docs/products/"),
+    back("Back to home", "/"),
     product("IRIV IO Controller", "products/iriv-io-controller/index", [
       "products/iriv-io-controller/getting-started",
       "products/iriv-io-controller/mqtt-gateway",
@@ -72,7 +72,7 @@ const sidebars = {
   ],
 
   smarthubSidebar: [
-    back("All products", "/docs/products/"),
+    back("Back to home", "/"),
     product("IRIV SmartHub CM5", "products/iriv-smarthub-cm5/index", [
       "products/iriv-smarthub-cm5/getting-started",
       "products/iriv-smarthub-cm5/hardware-layout",
@@ -85,7 +85,7 @@ const sidebars = {
   ],
 
   edgeaiSidebar: [
-    back("All products", "/docs/products/"),
+    back("Back to home", "/"),
     product("IRIV EdgeAI CM5", "products/iriv-edgeai-cm5/index", [
       "products/iriv-edgeai-cm5/getting-started",
       "products/iriv-edgeai-cm5/hardware-layout",
@@ -106,6 +106,7 @@ const sidebars = {
 
   // Each kit is a single page, so the kits share one short sidebar.
   kitsSidebar: [
+    back("Back to home", "/"),
     product("Kits & Solutions", "kits/index", [
       "kits/iriv-edgeai-safety-box-kit",
       "kits/iriv-picontrol-agribox",
@@ -115,9 +116,8 @@ const sidebars = {
   ],
 
   edgeaiStudioSidebar: [
-    back("All software", "/docs/software/"),
+    back("Back to home", "/"),
     product("IRIV EdgeAI Studio", "software/iriv-edgeai-studio/index", [
-      "software/iriv-edgeai-studio/getting-started",
       {
         type: "category",
         label: "User Manual",

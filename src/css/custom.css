@@ -57,3 +57,281 @@
   }
   .navbar .navbar__search-input { width: 22rem; max-width: 40vw; }
 }
+
+/* ------------------------------------------------------------------
+   Top bar
+   ------------------------------------------------------------------ */
+.navbar {
+  box-shadow: none;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+
+/* ------------------------------------------------------------------
+   Sidebar: quiet, neutral list. Rounded rows, a soft pill on the page
+   you are reading, thin chevrons, and a guide line for nested pages.
+   ------------------------------------------------------------------ */
+:root {
+  --ifm-menu-link-padding-vertical: 0.42rem;
+  --ifm-menu-link-padding-horizontal: 0.7rem;
+  --ifm-menu-color: var(--ifm-color-emphasis-800);
+  --ifm-menu-color-active: var(--ifm-color-emphasis-1000);
+  --ifm-menu-color-background-active: var(--ifm-color-emphasis-200);
+  --ifm-menu-color-background-hover: var(--ifm-color-emphasis-100);
+  /* thin chevron; Infima turns it: right when closed, down when open */
+  --ifm-menu-link-sublist-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgba(0,0,0,0.6)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 15 6-6 6 6'/></svg>");
+}
+.theme-doc-sidebar-menu {
+  padding: 0.75rem 0.6rem !important;
+  font-size: 0.92rem;
+}
+.theme-doc-sidebar-menu .menu__link {
+  border-radius: 8px;
+  line-height: 1.35;
+  transition: background-color 0.12s, color 0.12s;
+}
+.theme-doc-sidebar-menu .menu__list-item:not(:first-child) {
+  margin-top: 2px;
+}
+.theme-doc-sidebar-menu .menu__link--active:not(.menu__link--sublist) {
+  font-weight: 600;
+}
+/* a section that holds the open page is marked by weight only, not by a filled row */
+.theme-doc-sidebar-menu .menu__link--sublist.menu__link--active:not([aria-current='page']),
+.theme-doc-sidebar-menu .menu__list-item-collapsible--active:not(:has([aria-current='page'])) {
+  background: transparent;
+}
+.theme-doc-sidebar-menu .menu__list-item-collapsible {
+  border-radius: 8px;
+}
+.theme-doc-sidebar-menu .menu__link:focus-visible,
+.theme-doc-sidebar-menu .menu__caret:focus-visible {
+  outline: 2px solid var(--ifm-color-emphasis-600);
+  outline-offset: -2px;
+}
+.theme-doc-sidebar-menu .menu__caret {
+  border-radius: 8px;
+  padding: 0.42rem 0.5rem;
+}
+.theme-doc-sidebar-menu .menu__link--sublist-caret::after,
+.theme-doc-sidebar-menu .menu__caret::before {
+  background-size: 1.05rem 1.05rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  min-width: 1.05rem;
+  opacity: 0.8;
+}
+/* nested pages: indented behind a thin guide line */
+.theme-doc-sidebar-menu .menu__list .menu__list {
+  margin: 2px 0 4px 0.95rem;
+  padding-left: 0.45rem;
+  border-left: 1px solid var(--ifm-color-emphasis-200);
+}
+/* the product name at the top of its sidebar */
+.theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ifm-color-emphasis-1000);
+}
+.theme-doc-sidebar-menu .theme-doc-sidebar-item-category-level-1 > .menu__list {
+  margin-left: 0;
+  padding-left: 0;
+  border-left: 0;
+}
+/* "Back to home" link at the top of each sidebar */
+.theme-doc-sidebar-menu .sidebar-back > .menu__link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ifm-color-emphasis-700);
+  margin-bottom: 0.5rem;
+}
+.theme-doc-sidebar-menu .sidebar-back > .menu__link:hover {
+  color: var(--ifm-color-emphasis-1000);
+}
+
+/* ------------------------------------------------------------------
+   Reading a page
+   ------------------------------------------------------------------ */
+:root {
+  --ifm-code-border-radius: 6px;
+  --ifm-table-cell-padding: 0.6rem 0.9rem;
+  --ifm-table-head-background: var(--ifm-color-emphasis-100);
+  --ifm-table-stripe-background: transparent;
+  --ifm-table-border-color: var(--ifm-color-emphasis-200);
+}
+.theme-doc-markdown {
+  line-height: 1.7;
+}
+/* page title with a short accent bar */
+.theme-doc-markdown header h1 {
+  font-size: 2.4rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.theme-doc-markdown header h1::after {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin-top: 0.9rem;
+  border-radius: 2px;
+  background: var(--ifm-color-primary);
+}
+/* each main section starts under a hairline, so long pages are easy to scan */
+.theme-doc-markdown > h2 {
+  margin-top: 2.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+}
+.theme-doc-markdown > h3 {
+  margin-top: 2rem;
+}
+/* tables: tinted header, hairlines, a hint on the row under the pointer */
+.markdown table {
+  font-size: 0.93rem;
+}
+.markdown table thead th {
+  text-align: left;
+  font-weight: 600;
+}
+.markdown table tbody tr:hover {
+  background: var(--ifm-color-emphasis-100);
+}
+/* screenshots and photos: centred, framed, with a small centred caption line under them */
+.markdown p > img {
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 10px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.07);
+}
+.markdown p:has(> img:only-child) {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+.markdown p:has(> img:only-child) + p:has(> em:only-child) {
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--ifm-color-emphasis-700);
+  margin-top: -0.5rem;
+  margin-bottom: 1.75rem;
+}
+/* notes, tips and warnings: softer box with a coloured edge */
+.theme-admonition {
+  border-radius: 10px;
+  border-width: 0 0 0 4px;
+  box-shadow: none;
+}
+/* "On this page" list */
+.table-of-contents {
+  font-size: 0.82rem;
+}
+.table-of-contents__link--active {
+  font-weight: 600;
+}
+/* previous / next */
+.pagination-nav__link {
+  border-radius: 12px;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.pagination-nav__link:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pagination-nav__link,
+  .theme-doc-sidebar-menu .menu__link {
+    transition: none;
+  }
+  .pagination-nav__link:hover {
+    transform: none;
+  }
+}
+/* same plain table rows in dark mode (Infima stripes them there by default) */
+[data-theme='dark'] {
+  --ifm-table-stripe-background: transparent;
+}
+
+/* ------------------------------------------------------------------
+   Box colours by meaning:
+     tip                        green
+     note                       orange
+     warning / caution / danger red
+     info ("Important")         blue (Docusaurus default, unchanged)
+   Text colours are dark on the light tints and light on the dark tints,
+   so every box passes WCAG AA in both modes.
+   ------------------------------------------------------------------ */
+.theme-admonition-tip {
+  --ifm-alert-background-color: #e9f7ee;
+  --ifm-alert-background-color-highlight: rgba(47, 158, 68, 0.18);
+  --ifm-alert-foreground-color: #12401f;
+  --ifm-alert-border-color: #2f9e44;
+}
+.theme-admonition-note {
+  --ifm-alert-background-color: #fff3e2;
+  --ifm-alert-background-color-highlight: rgba(232, 119, 12, 0.18);
+  --ifm-alert-foreground-color: #5a2a04;
+  --ifm-alert-border-color: #e8770c;
+}
+.theme-admonition-warning,
+.theme-admonition-caution,
+.theme-admonition-danger {
+  --ifm-alert-background-color: #fdecea;
+  --ifm-alert-background-color-highlight: rgba(217, 45, 32, 0.16);
+  --ifm-alert-foreground-color: #5c1410;
+  --ifm-alert-border-color: #d92d20;
+}
+[data-theme='dark'] .theme-admonition-tip {
+  --ifm-alert-background-color: rgba(64, 192, 87, 0.13);
+  --ifm-alert-background-color-highlight: rgba(64, 192, 87, 0.25);
+  --ifm-alert-foreground-color: #c3f3cb;
+  --ifm-alert-border-color: #40c057;
+}
+[data-theme='dark'] .theme-admonition-note {
+  --ifm-alert-background-color: rgba(253, 142, 30, 0.13);
+  --ifm-alert-background-color-highlight: rgba(253, 142, 30, 0.25);
+  --ifm-alert-foreground-color: #ffe0b8;
+  --ifm-alert-border-color: #fd8e1e;
+}
+[data-theme='dark'] .theme-admonition-warning,
+[data-theme='dark'] .theme-admonition-caution,
+[data-theme='dark'] .theme-admonition-danger {
+  --ifm-alert-background-color: rgba(250, 82, 82, 0.14);
+  --ifm-alert-background-color-highlight: rgba(250, 82, 82, 0.26);
+  --ifm-alert-foreground-color: #ffd0d0;
+  --ifm-alert-border-color: #fa5252;
+}
+
+/* Title above the list of headings at the right of a page.
+   The phone version of the same list takes its label from i18n/en/code.json. */
+.theme-doc-toc-desktop .table-of-contents::before {
+  content: 'Content';
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ifm-color-emphasis-700);
+}
+
+/* Search box in dark mode: the Ctrl K hint and the placeholder were too dark to read */
+[data-theme='dark'] .navbar .navbar__search-input {
+  background-color: #2a2e35;
+  color: #f1f3f5;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+[data-theme='dark'] .navbar .navbar__search-input::placeholder {
+  color: #b4bcc6;
+  opacity: 1;
+}
+[data-theme='dark'] .navbar .navbar__search-input:focus {
+  border-color: var(--ifm-color-primary);
+  outline: none;
+}
+[data-theme='dark'] .navbar kbd {
+  color: #e6e9ed;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: none;
+}

@@ -27,7 +27,7 @@ By the end of this tutorial, you will know how to:
 
 - Review violation history in Analytics and the Database
 
-This tutorial follows on from [Getting Started](../getting-started.md). If you have not set up your IRIV yet, start there first.
+This tutorial assumes the IRIV is set up and you are signed in. If not, start with [Connect and Sign In](../connect-and-sign-in.md).
 
 ## What You Need
 

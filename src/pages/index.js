@@ -1,7 +1,8 @@
-import React, {useRef, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import Layout from '@theme/Layout';
 import ProductCards, {kits, software} from '@site/src/components/ProductCards';
 import styles from './index.module.css';
@@ -76,6 +77,16 @@ function Hero({onBrowse}) {
 export default function Home() {
   const productsRef = useRef(null);
   const [slide, setSlide] = useState(0);
+  // These sections can be linked to as /#products, /#kits and /#software, so tell the link checker they exist
+  const anchors = useBrokenLinks();
+  anchors.collectAnchor('products');
+  anchors.collectAnchor('kits');
+  anchors.collectAnchor('software');
+  // Opening the home page on /#products plays the same slide-in as the Browse products button
+  useEffect(() => {
+    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (window.location.hash === '#products' && !calm) setSlide((n) => n + 1);
+  }, []);
   // "Browse products" slides the page down to the product list, and the list slides into place
   const onBrowse = (e) => {
     const el = productsRef.current;
@@ -98,10 +109,10 @@ export default function Home() {
             <ProductCards />
           </div>
         </section>
-        <h2 className={styles.sectionTitle}>Kits &amp; Solutions</h2>
+        <h2 id="kits" className={clsx(styles.sectionTitle, styles.anchored)}>Kits &amp; Solutions</h2>
         <p className={styles.sectionIntro}>Ready-made kits and training bundles built on the IRIV controllers.</p>
         <ProductCards items={kits} />
-        <h2 className={styles.sectionTitle}>Software</h2>
+        <h2 id="software" className={clsx(styles.sectionTitle, styles.anchored)}>Software</h2>
         <p className={styles.sectionIntro}>Cytron software that runs on the IRIV controllers.</p>
         <ProductCards items={software} />
         <h2 className={styles.sectionTitle}>Find what you need</h2>
