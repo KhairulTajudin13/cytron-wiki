@@ -41,7 +41,7 @@ The system does four jobs at once:
 
 - IRIV EdgeAI CM5 with its AI HAT+, powered on and connected to your network.
 
-- IRIV EdgeAI Studio open in your browser (see [Getting Started](../getting-started.md)).
+- IRIV EdgeAI Studio open in your browser (see [Connect and Sign In](../connect-and-sign-in.md)).
 
 - A camera looking down at the car park, or the example video **car_parking_3.mp4** (download link in Step 2).
 

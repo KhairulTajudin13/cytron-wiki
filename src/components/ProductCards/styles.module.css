@@ -26,8 +26,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 160px;
+  height: 170px;
   margin-bottom: 0.75rem;
+  border-radius: 8px;
+  /* white panel in both modes: the dark product photos stand out on it, and kit photos that
+     still have a white background blend into it instead of showing as a white square */
+  background: #fff;
 }
 .imageWrap img {
   max-height: 150px;

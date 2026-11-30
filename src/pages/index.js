@@ -1,7 +1,8 @@
-import React from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import Layout from '@theme/Layout';
 import ProductCards, {kits, software} from '@site/src/components/ProductCards';
 import styles from './index.module.css';
@@ -48,7 +49,7 @@ const quickLinks = [
   },
 ];
 
-function Hero() {
+function Hero({onBrowse}) {
   const {siteConfig} = useDocusaurusContext();
   return (
     <header className={clsx('hero hero--primary', styles.heroBanner)}>
@@ -58,9 +59,9 @@ function Hero() {
           Specs, wiring, setup and troubleshooting for the Cytron IRIV industrial controller series.
         </p>
         <div className={styles.buttons}>
-          <Link className="button button--secondary button--lg" to="/docs/products/">
+          <a className="button button--secondary button--lg" href="#products" onClick={onBrowse}>
             Browse products
-          </Link>
+          </a>
           <Link className={clsx("button button--outline button--lg", styles.ghostButton)} href="https://my.cytron.io/tutorial">
             Cytron tutorials
           </Link>
@@ -74,18 +75,44 @@ function Hero() {
 }
 
 export default function Home() {
+  const productsRef = useRef(null);
+  const [slide, setSlide] = useState(0);
+  // These sections can be linked to as /#products, /#kits and /#software, so tell the link checker they exist
+  const anchors = useBrokenLinks();
+  anchors.collectAnchor('products');
+  anchors.collectAnchor('kits');
+  anchors.collectAnchor('software');
+  // Opening the home page on /#products plays the same slide-in as the Browse products button
+  useEffect(() => {
+    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (window.location.hash === '#products' && !calm) setSlide((n) => n + 1);
+  }, []);
+  // "Browse products" slides the page down to the product list, and the list slides into place
+  const onBrowse = (e) => {
+    const el = productsRef.current;
+    if (!el) return;
+    e.preventDefault();
+    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({behavior: calm ? 'auto' : 'smooth', block: 'start'});
+    if (!calm) setSlide((n) => n + 1);
+    if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#products');
+  };
   return (
     <Layout
       title="Home"
       description="Technical documentation for Cytron IRIV industrial controllers: IRIV PiControl, IO Controller, SmartHub CM5 and EdgeAI CM5.">
-      <Hero />
+      <Hero onBrowse={onBrowse} />
       <main className="container margin-vert--lg">
-        <h2 className={styles.sectionTitle}>Products</h2>
-        <ProductCards />
-        <h2 className={styles.sectionTitle}>Kits &amp; Solutions</h2>
+        <section id="products" ref={productsRef} className={styles.productsSection}>
+          <div key={slide} className={slide ? styles.slideDown : undefined}>
+            <h2 className={styles.sectionTitle}>Products</h2>
+            <ProductCards />
+          </div>
+        </section>
+        <h2 id="kits" className={clsx(styles.sectionTitle, styles.anchored)}>Kits &amp; Solutions</h2>
         <p className={styles.sectionIntro}>Ready-made kits and training bundles built on the IRIV controllers.</p>
         <ProductCards items={kits} />
-        <h2 className={styles.sectionTitle}>Software</h2>
+        <h2 id="software" className={clsx(styles.sectionTitle, styles.anchored)}>Software</h2>
         <p className={styles.sectionIntro}>Cytron software that runs on the IRIV controllers.</p>
         <ProductCards items={software} />
         <h2 className={styles.sectionTitle}>Find what you need</h2>

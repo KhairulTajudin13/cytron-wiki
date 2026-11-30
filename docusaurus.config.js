@@ -78,15 +78,9 @@ const config = {
           alt: 'Cytron Technologies',
           src: 'img/CytronFavicon-01.svg',
         },
+        // Products, Kits & Solutions and Software are reached from the home page and the footer.
+        // The search box is centred in the bar by src/css/custom.css.
         items: [
-          {
-            type: 'docSidebar',
-            sidebarId: 'productsSidebar',
-            position: 'left',
-            label: 'Products',
-          },
-          {to: '/docs/kits/', label: 'Kits & Solutions', position: 'left'},
-          {to: '/docs/software/', label: 'Software', position: 'left'},
           {
             type: 'search',
             position: 'right',

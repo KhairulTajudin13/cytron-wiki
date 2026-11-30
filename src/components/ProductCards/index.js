@@ -45,7 +45,7 @@ export const software = [
     link: '/docs/software/iriv-edgeai-studio/',
     image: '/img/software/iriv-edgeai-studio/image142.webp',
     description:
-      'No-code AI vision in the browser: people counting, object detection, restricted zones and smart parking, built by wiring nodes.',
+      'Complimentary no-code software: connect a camera, connect the blocks, and get a live dashboard, analytics and data logging, all running on the device.',
   },
 ];
 

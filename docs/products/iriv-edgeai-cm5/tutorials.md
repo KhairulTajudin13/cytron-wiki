@@ -15,7 +15,7 @@ Step-by-step tutorials for the no-code [IRIV EdgeAI Studio](../../software/iriv-
 
 | Tutorial | Level |
 |---|---|
-| [Getting Started with IRIV EdgeAI Studio](../../software/iriv-edgeai-studio/getting-started.md) | — |
+| [IRIV EdgeAI Studio: Connect and Sign In](../../software/iriv-edgeai-studio/connect-and-sign-in.md) | — |
 | [AI People Counting](../../software/iriv-edgeai-studio/tutorials/people-counting.md) | — |
 | [AI Object Detection](../../software/iriv-edgeai-studio/tutorials/object-detection.md) | — |
 | [AI Restricted Zone](../../software/iriv-edgeai-studio/tutorials/restricted-zone.md) | — |

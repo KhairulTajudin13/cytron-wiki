@@ -37,7 +37,7 @@ People and chairs are only examples. Once you understand the flow, you can swap 
 | Network connection          | To open IRIV EdgeAI Studio from your browser                                  |
 | Computer with a web browser | Chrome or Edge recommended                                                     |
 
-If you are new to IRIV EdgeAI Studio, follow [Getting Started](../getting-started.md) first. It covers logging in and creating a system with the New System wizard.
+If you are new to IRIV EdgeAI Studio, read [Connect and Sign In](../connect-and-sign-in.md) and [Create a System](../create-a-system.md) first. They cover signing in and creating a system.
 
 ## Step 1: Open the system and tour the interface
 
