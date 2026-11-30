@@ -22,6 +22,15 @@ const product = (label, id, items) => ({
   items,
 });
 
+/** A small heading inside a sidebar, with the pages that belong under it. It does not fold and is not a link. */
+const group = (label, items) => ({
+  type: "category",
+  label,
+  collapsible: false,
+  className: "sidebar-group",
+  items,
+});
+
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 const sidebars = {
   picontrolSidebar: [
@@ -104,14 +113,18 @@ const sidebars = {
     ]),
   ],
 
-  // Each kit is a single page, so the kits share one short sidebar.
+  // Each kit is a single page, so the kits share one short sidebar, grouped by the controller inside the kit.
   kitsSidebar: [
     back("Back to home", "/"),
     product("Kits & Solutions", "kits/index", [
-      "kits/iriv-edgeai-safety-box-kit",
-      "kits/iriv-picontrol-agribox",
-      "kits/iriv-picontrol-industry40-training",
-      "kits/iriv-edgeai-vision-training",
+      group("IRIV EdgeAI", [
+        "kits/iriv-edgeai-safety-box-kit",
+        "kits/iriv-edgeai-vision-training",
+      ]),
+      group("IRIV PiControl", [
+        "kits/iriv-picontrol-agribox",
+        "kits/iriv-picontrol-industry40-training",
+      ]),
     ]),
   ],
 
