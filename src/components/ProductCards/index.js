@@ -56,7 +56,7 @@ export const kits = [
     link: '/docs/kits/iriv-edgeai-safety-box-kit',
     image: 'https://static.cytron.io/image/cache/catalog/products/KIT-IRIV-EAI-PPE/safety-box-b-500x500.png',
     description:
-      'Ready-to-deploy PPE and danger-zone detection for up to 6 RTSP IP cameras, in an IP67 enclosure with alarm outputs.',
+      'Ready-to-deploy PPE and danger-zone detection for up to 6 RTSP IP cameras, in an industrial enclosure with alarm outputs.',
   },
   {
     title: 'IRIV PiControl Industry 4.0 Agribox',

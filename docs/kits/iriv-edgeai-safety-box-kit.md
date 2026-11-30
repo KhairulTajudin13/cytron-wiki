@@ -21,7 +21,7 @@ The controller inside is an [IRIV EdgeAI CM5](../products/iriv-edgeai-cm5/index.
 | Cameras | Up to **6 RTSP IP camera** sub-streams, 640×360 at 15–25 FPS, H.264/H.265 |
 | Camera type | IP cameras with RTSP streaming (the software is documented for RTSP only, not CSI cameras) |
 | AI accelerator | Raspberry Pi AI HAT+, Hailo-8, 26 TOPS |
-| Enclosure | IP67 ABS industrial enclosure, 250 × 350 × 160 mm |
+| Enclosure | ABS industrial enclosure, 250 × 350 × 160 mm |
 | Power | Mains via a fused, switched IEC inlet → 24V 36W industrial switching PSU (80–305 VAC or 100–430 VDC input) → controller VIN |
 | Alarm outputs | Controller **DO0 = PPE alarm**, **DO1 = Zones alarm** (dry contact, max 50V 500mA) |
 | Operating temperature | −20 to 60 °C (assembled box) |
