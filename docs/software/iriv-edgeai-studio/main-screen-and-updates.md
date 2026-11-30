@@ -7,199 +7,161 @@ description: "The IRIV EdgeAI Studio main screen: sidebar, system buttons, notif
 
 # Main Screen and Updates
 
-## Main Interface
+## Home Page
 
-After logging in to IRIV EdgeAI Studio, you will be directed to the main interface.
+After signing in, you are taken to the Home page. It lists the templates you can start from and the systems on this device.
 
-![IRIV EdgeAI Studio Main Interface](/img/software/iriv-edgeai-studio/image223.webp)
+![IRIV EdgeAI Studio Home Page](/img/software/iriv-edgeai-studio/manual/home.webp)
 
-*IRIV EdgeAI Studio Main Interface*
+*Figure 1: IRIV EdgeAI Studio Home Page*
 
-The main interface contains several sections that help you navigate the software, manage systems, monitor device status, and access configuration options.
+The Home page consists of several sections that you should be familiar with.
 
-### Sidebar
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Home logo** | Click it from any page to return to the Home page. |
+| 2 | **Capacity monitor** | Systems Created, AI Running, Cameras Running and Storage Left. |
+| 3 | **Date and time** | The clock of the device. |
+| 4 | **Notifications** | Opens the notification panel. |
+| 5 | **Full screen** | Shows the page in full screen. |
+| 6 | **Light / dark theme** | Switches the theme. |
+| 7 | **Account menu** | Settings, About, Sign out, Reboot and Shut down. |
+| 8 | **List Templates** | The built-in templates. Hover a template and click **Explore this** to see what it gives you. |
+| 9 | **Search templates / My templates** | Find a template by name, or open the templates you saved or imported. |
+| 10 | **Your systems** | The systems on this device. An empty slot shows **Click Here - To create system**. |
+| 11 | **Search systems** | Find a system by name. |
+| 12 | **Import system** | Add a system that was exported to a file. |
+| 13 | **Get Started** | Opens the Create an AI-vision system window. Click **×** to hide this bar. |
 
-The sidebar provides quick access to the system's main navigation features.
+### 1. Capacity Monitor
 
-![Sidebar Navigation and Toggle Controls](/img/software/iriv-edgeai-studio/image215.webp)
+The capacity monitor is shown at the top of every page.
 
-*Sidebar Navigation and Toggle Controls*
+| Counter | Meaning |
+|---|---|
+| **Systems Created** | The number of systems on this device, out of 4. |
+| **AI Running** | The number of AI processes running, out of 4. |
+| **Cameras Running** | The number of cameras running, out of 4. |
+| **Storage Left** | The free space on the eMMC and NVMe storage, in GB. |
 
+:::info Important
 
-1. **Home Logo** - Click the home icon to return to the main page.
-
-2. **Sidebar Toggle:** Click the sidebar toggle icon to expand or collapse the sidebar, allowing you to adjust the workspace according to your needs.
-
-3. **Systems** - Create, open, start, or stop systems.
-
-4. **System Control** - Start or stop a system and switch between Detection, Snap, Record, and Autostart modes.
-
-5. **Performance** - View device and Hailo health information.
-
-6. **Live Preview** - View up to four live camera feeds simultaneously.
-
-7. **Logs** - Access the device-wide Log Hub for system logs.
-
-8. **Settings** - Manage accounts, network settings, and other device settings.
-
-### System Management Buttons
-
-The System page provides three buttons for managing system configurations.
-
-1. **Select** - Select a system to delete.
-
-2. **Import system** - Import an exported system into the application.
-
-3. **+ New System** - Create a new system.
-
-![System Management Buttons](/img/software/iriv-edgeai-studio/image217.webp)
-
-*System Management Buttons*
-
-### Notification Panel
-
-Click the Bell icon to open the notification panel. The panel contains two tabs: Inbox and System.
-
-**Inbox** - The **Inbox** tab displays recent activity notifications, including information about the latest system updates.
-
-![Inbox Notification Panel](/img/software/iriv-edgeai-studio/image164.webp)
-
-*Inbox Notification Panel*
-
-**System** - The **System** tab displays the software version currently running on the device, the last time the system checked for updates, and the previous version available for rollback.
-
-1. **Check Now** - Check immediately for available updates. The result appears below the controls, indicating whether the system is up to date or an update is available.
-
-2. **Update Manually** - Update the system using an update file downloaded to your computer. Click this button and select the update file.
-
-3. **Roll Back** - Restore the previous version if an update causes problems.
-
-4. **Check for Updates Automatically** - Enable this option to check for updates automatically. When disabled, the system checks for updates only when you click Check Now.
-
-![System Update and Version Management](/img/software/iriv-edgeai-studio/image129.webp)
-
-*System Update and Version Management*
-
-### System Capacity Monitor
-
-The **System Capacity Monitor** displays the number of systems created, AI processes running, and cameras running. Each category has a maximum capacity of four, as shown in the interface.
-
-1. **Systems Created** - Displays the number of systems created.
-
-2. **AI Running** - Displays the number of active AI processes.
-
-3. **Cameras Running** - Displays the number of active cameras.
-
-For example, the counters may display **2/4 Systems Created**, **1/4 AI Running**, and **1/4 Cameras Running**.
-
-:::info
-
-IRIV EdgeAI Studio supports up to four systems, four running AI processes, and four running cameras simultaneously when using IP cameras, subject to the device's available resources. When using USB or GigE cameras, AI processing may place additional demands on the CPU, which can limit the number of cameras or systems that can run simultaneously. Actual performance depends on the workload and available CPU resources. When a category reaches its maximum supported capacity, the corresponding counter displays **MAX**.
+IRIV EdgeAI Studio supports up to four systems, four running AI processes and four running cameras at the same time when using IP cameras, subject to the available resources of the device. USB and GigE cameras place more load on the CPU, which can limit the number of cameras or systems that can run together.
 
 :::
 
-![System Capacity Monitor](/img/software/iriv-edgeai-studio/image6.webp)
+### 2. Notification Panel
 
-*System Capacity Monitor*
+Click the bell icon to open the notification panel. The panel has two tabs.
 
-### System Space
+![Notification Panel](/img/software/iriv-edgeai-studio/manual/notif.webp)
 
-The **System Space** displays the systems available in IRIV EdgeAI Studio. Each system is represented by a card showing its name, status, and owner. Use the search bar to find a specific system.
+*Figure 2: Notification Panel*
 
-Each system card may include the following elements:
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Bell icon** | Opens and closes the panel. |
+| 2 | **Inbox** | Password-reset requests and notices about your account. |
+| 3 | **System** | Problems with this device, such as data that is not stored on the NVMe drive. |
+| 4 | **Message area** | Shows **No messages** or **Nothing needs attention** when there is nothing to read. |
 
-1. **System Name** - Displays the name of the system.
+### 3. Account Menu
 
-2. **System Status** - Indicates whether the system is running, online or offline.
+Click the account icon at the top right to open the account menu.
 
-3. **Owner** - Displays the system owner.
+![Account Menu](/img/software/iriv-edgeai-studio/manual/account-menu.webp)
 
-4. **Open System** - Click the play icon to open or launch the system, depending on its current state.
+*Figure 3: Account Menu*
 
-5. **Open in New View** - Click the arrow icon to navigate to the system's detailed view.
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Account** | The signed-in account name and its type, for example MASTER. |
+| 2 | **Settings** | Opens the device settings (see the Settings pages, starting with [Accounts, Roles and Sessions](./settings/accounts.md)). |
+| 3 | **About** | Device information, health and software update (see [Main Screen and Updates](./main-screen-and-updates.md#update-the-software) and [Device Health and Hardware](./device-health-and-hardware.md)). |
+| 4 | **Sign out** | Signs out and returns to the sign-in page. |
+| 5 | **Reboot** | Restarts the IRIV device. |
+| 6 | **Shut down** | Powers off the IRIV device. |
+| 7 | **Version** | The software version running on the device. |
 
-If no systems have been created, the System Space displays a message prompting you to create your first system.
+### 4. My Templates
 
-![Empty System Space](/img/software/iriv-edgeai-studio/image144.webp)
+Click **My templates** at the top right of the template list. The number beside it shows how many templates you have.
 
-![System Space and System Cards](/img/software/iriv-edgeai-studio/image205.webp)
+![My Templates: Your Templates](/img/software/iriv-edgeai-studio/manual/x-mytemplates.webp)
 
-*System Space and System Cards*
+*Figure 4: My Templates: Your Templates*
 
-### Account and Device Power Menu
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Your templates** | Templates saved from your own systems. Open one to set its thumbnail, preview and description. |
+| 2 | **Downloaded templates** | Templates imported from another board. Use them as they are. |
+| 3 | **Template list** | Shows the templates. If there are none yet, use **Save as template** on a system card. |
+| 4 | **Close** | Closes the window. |
 
-Click the account menu at the bottom of the sidebar to display the available account and device options.
+![My Templates: Downloaded Templates](/img/software/iriv-edgeai-studio/manual/x-mytemplates-dl.webp)
 
-The menu contains the following options:
+*Figure 5: My Templates: Downloaded Templates*
 
-1. **Sign Out** - Sign out of the current account and return to the sign-in page.
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Downloaded templates** | Select this tab. |
+| 2 | **Import template** | Adds a template that was exported from another board. A template export is always a .zip file. |
+| 3 | **Template list** | The imported templates. |
 
-2. **Reboot** - Restart the IRIV device.
-
-3. **Shut Down** - Power off the IRIV device.
-
-The currently signed-in account name is displayed at the bottom of the menu.
-
-![Account and Device Power Menu](/img/software/iriv-edgeai-studio/image31.webp)
-
-*Account and Device Power Menu*
-
-## Update the Software
-
-1. On the main page, click the **Bell** icon to open the notifications panel.
-
-![Checking the Current Software Version](/img/software/iriv-edgeai-studio/image97.webp)
-
-*Checking the Current Software Version*
-
-2. Click **Check Now** to check for the latest software version. If an update is available, the new version will be displayed.
-
-![Available Software Update](/img/software/iriv-edgeai-studio/image232.webp)
-
-*Available Software Update*
-
-3. Click **Update**. A confirmation pop-up will appear.
-
-![Update Confirmation](/img/software/iriv-edgeai-studio/image152.webp)
-
-*Update Confirmation*
-
-4. Wait for the update to finish. Do not navigate away from the page or interrupt the update process.
-
-![Software Update Progress](/img/software/iriv-edgeai-studio/image156.webp)
-
-*Software Update Progress*
-
-5. Once the update is complete, a prompt will ask you to restart the device. Click **Restart Now**.
-
-![Restart Prompt After Updating](/img/software/iriv-edgeai-studio/image85.webp)
-
-*Restart Prompt After Updating*
-
-6. Wait for the device to restart, then refresh the browser page after a few seconds. Check the update status to confirm that the latest version has been installed successfully.
-
-![Verifying the Installed Version](/img/software/iriv-edgeai-studio/image13.webp)
-
-*Verifying the Installed Version*
+| When exporting a template | Result |
+|---|---|
+| **Without the AI model** | Small file. The other board uses its own copy of the model. A built-in model is never needed in the file, because every IRIV board already has it. |
+| **With the AI model** | Larger file. The custom model is installed on the board that imports it. |
 
 :::note
 
-Enable **Check for updates automatically** if you want to be notified when new updates are available.
+A template picture can be up to 10 MB and a preview video up to 100 MB. Changing a template does not change the systems already created from it.
 
 :::
 
-7. Click **Inbox** to see the updated version details.
+### 5. Import a System
 
-![Updated Version Notification](/img/software/iriv-edgeai-studio/image131.webp)
+Click **Import system** to add a system that was exported from this or another board.
 
-*Updated Version Notification*
+![Import a System](/img/software/iriv-edgeai-studio/manual/x-import-system.webp)
 
-8. Click the **Read more** link to see what changed.
+*Figure 6: Import a System*
 
-![Software Update Details](/img/software/iriv-edgeai-studio/image106.webp)
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Drop area** | Drag the system’s .zip file here, or click to browse for it. |
+| 2 | **Cancel / Import** | **Import** adds the system to this device. |
 
-*Software Update Details*
+## Check the Software Version and Update {#update-the-software}
+
+Open the account menu and click **About**. The top of the About page shows the software version and the device details, and the **Software update** card updates the device.
+
+![About Page](/img/software/iriv-edgeai-studio/manual/about-1.webp)
+
+*Figure 7: About Page*
+
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Version** | The IRIV EdgeAI Studio version running on the device. |
+| 2 | **Device details** | The device name (This box), its address, the AI accelerator and the Cytron website. |
+| 3 | **This board** | CPU, memory, CPU temperature and storage (see [Device Health and Hardware](./device-health-and-hardware.md)). |
+| 4 | **AI accelerator** | The Hailo accelerator status (see [Device Health and Hardware](./device-health-and-hardware.md)). |
+| 5 | **Loaded networks** | The model of every running system (see [Device Health and Hardware](./device-health-and-hardware.md)). |
+| 6 | **Software update** | Updates the device from a release file. |
+
+The update uses a release file from your computer. Nothing is downloaded from the internet by the device.
+
+1. Get the release file for the new version from Cytron and save it on your computer.
+2. On the **Software update** card, drag the release file onto **Drag & drop release file here**, or click **Choose update file** and select it.
+3. Wait for the update to finish. The dashboard and every system on the device restart. Do not power off the device during the update.
+4. Reload the page after about a minute, sign in again and check that **Running** shows the new version.
+
+:::note
+
+**Running** is the version in use and **Previous** is the version before the last update. If an update causes problems, click **Go back to \<previous version>** to restart the dashboard and every system on the previous version.
+
+:::
 
 ---
 
-**Source:** IRIV EdgeAI Studio User Manual, Rev 1.0 (Draft), Cytron.
+**Source:** IRIV EdgeAI Studio User Manual, Rev 1.5 (Draft), Cytron. Written from IRIV EdgeAI Studio version 1.0.16; screens and wording may change in later versions.

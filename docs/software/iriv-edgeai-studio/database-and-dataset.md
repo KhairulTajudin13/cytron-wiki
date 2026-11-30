@@ -7,116 +7,160 @@ description: "Browse and export the data your IRIV EdgeAI Studio workflow saves,
 
 # Database and Dataset
 
-Every row your workflow saves can be browsed, queried and exported. The Dataset pages capture raw pictures for training your own model.
-
 ## Database
 
-Go to **Data > Database** to browse, search and export the rows your workflow saves.
+Go to Data > Database. Each system has its own database. A table keeps your numbers, so a chart can draw them over time.
 
-![Database page](/img/software/iriv-edgeai-studio/image4.webp)
+![Database Page](/img/software/iriv-edgeai-studio/manual/db-page.webp)
+
+*Figure 1: Database Page*
 
 The Database page consists of several sections that you should be familiar with.
 
-1. **Database and Tables** - Shows the database size, a search box and the list of tables with their rows and size; click a table to open it.
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Database** | The database name and size. Click the pencil to rename it. |
+| 2 | **New Table / Import .db** | Create a table, or import a database file. |
+| 3 | **Tables** | The tables with their rows and size; click a table to open it. The ⋮ button opens more options. |
+| 4 | **Saved Queries** | Queries you save in the SQL Playground appear here. |
+| 5 | **Open SQL Playground** | Opens the SQL Playground. |
+| 6 | **Tabs** | Switch between the open table and the SQL Playground. |
+| 7 | **Search rows, Add Row, Refresh** | Find values, add a row by hand, or reload the latest rows. |
+| 8 | **Edit table, Delete table, Export** | Change or remove the open table, or export it. |
+| 9 | **Summary** | Total Rows, Columns, Table Size and Last updated. |
+| 10 | **Rows** | The columns come from what the workflow writes, plus a Datetime column. Click a column name to sort. |
+| 11 | **Pages** | Choose rows per page (25 to 1000) and move between pages. |
 
-2. **Saved Queries** - Queries you save in the SQL Playground appear here so you can run them again.
+![Export Menu](/img/software/iriv-edgeai-studio/manual/db-export.webp)
 
-3. **Open SQL Playground** - Opens the SQL Playground to write and run read-only queries.
+*Figure 2: Export Menu*
 
-4. **Table Tabs** - Switch between the open table (e.g. Demo) and the SQL Playground.
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Export** | Opens the menu. |
+| 2 | **Export CSV / Export database** | **Export CSV** downloads the rows of this table, by date range and columns. **Export database** downloads every table of this system as one SQLite file. |
 
-5. **Table Toolbar**
+### Creating a table
 
-    1. **New Table / Add Row** - create a table, or add a row by hand.
+Click **New Table**.
 
-    2. **Refresh** - reloads the latest rows.
+![New Table Window](/img/software/iriv-edgeai-studio/manual/db-newtable.webp)
 
-    3. **Export CSV / Export DB** - download the open table, or the whole database.
+*Figure 3: New Table Window*
 
-    4. **Search rows** - find values in the open table.
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Table name** | Type a name, for example Inspection result. |
+| 2 | **Columns** | Type a column name and choose its type. Add one column for each value you want to keep. |
+| 3 | **+ Add Column** | Adds another column. |
+| 4 | **Create table** | Creates the table. It then appears in the node list on the Workflow page, under Storage > Database. |
 
-    ![Table toolbar buttons](/img/software/iriv-edgeai-studio/image201.webp)
+### Working with rows
 
-6. **Edit / Delete Table** - Change or remove the open table.
-7. **Summary** - Total Rows, Columns, Table Size and Last updated for the open table.
-8. **Rows** - The columns come from what the Database node writes, plus a Datetime column; click a column name to sort.
-9. **Pages** - Choose rows per page (e.g. 50) and move between pages with Prev and Next.
+Rows are written by the workflow, but they can also be added, changed and deleted by hand.
 
-### SQL Playground
+![Selecting and Deleting Rows](/img/software/iriv-edgeai-studio/manual/x-db-rowselected.webp)
 
-Open the **SQL Playground** tab, type a read-only query and click **Run query**.
+*Figure 4: Selecting and Deleting Rows*
 
-![SQL Playground](/img/software/iriv-edgeai-studio/image93.webp)
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Tick box** | Tick one or more rows to select them. The tick box in the header selects every row on the page. |
+| 2 | **Delete N row** | Appears when rows are selected. Click it, then confirm. |
+| 3 | **Row added by hand** | A dot after the time marks a row that was added with **Add Row**. |
+| 4 | **+ Add Row** | Adds an empty row straight away. Double-click a cell to type its value. |
 
-1. **Editor / History / Saved** - Write a query in Editor, or reopen earlier and saved queries.
+![Delete Rows Confirmation](/img/software/iriv-edgeai-studio/manual/x-db-deleterow.webp)
 
-2. **Save Query / Run Query**
+*Figure 5: Delete Rows Confirmation*
 
-    - **Run query** - runs the query in the editor.
+:::note
 
-    - **Save query** - keeps the query under Saved Queries.
-
-3. **Query Limits and Period** - Queries are read-only, for this system only, and return up to 500 rows. Pick a **Period** and add `ts >= %(from)s AND ts < %(to)s` to your WHERE clause to use it.
-
-4. **Query Editor** - Type your query here, e.g. `SELECT * FROM demo ORDER BY ts DESC`.
-
-5. **SQL Snippets** - Use the Basic, Numbers, Dates, Text and Advanced tabs, then click a button to insert SQL for you.
-
-    ![SQL snippet buttons](/img/software/iriv-edgeai-studio/image56.webp)
-
-6. **Tables** - The tables you can query (e.g. events, dataset_rows, demo).
-
-7. **Format SQL** - Tidies the layout of the query in the editor.
-
-8. **Results / Messages** - The rows returned by the query appear here; Messages shows any errors.
-
-:::tip
-
-Clear the query box before typing a new query. Leftover lines from an earlier query will be run together with the new one and cause a syntax error.
+Deleted rows are marked as deleted and stop appearing everywhere: charts, exports and the workflow. Data retention clears them for good later.
 
 :::
 
-## Dataset (AI Preparation)
+### Editing a table
 
-Go to **AI Preparation > Dataset** to capture raw photos and clips for training your own model. Detection must be running, because capture uses the live camera stream.
+Click **Edit table** to rename the table or change its columns.
 
-![Dataset page](/img/software/iriv-edgeai-studio/image77.webp)
+![Edit Table Window](/img/software/iriv-edgeai-studio/manual/x-db-edittable.webp)
 
-1. **NVMe Status and Dataset Library**
+*Figure 6: Edit Table Window*
 
-    - **NVMe ready** - shows that the NVMe drive is ready to store captures.
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Table name** | The name of the table. |
+| 2 | **Reorder** | Moves the column up or down. |
+| 3 | **Column name** | The name of the column. |
+| 4 | **Type** | Text, Number, Boolean, Date, Timestamp, JSON, Image or UUID. |
+| 5 | **Remove (×)** | Removes the column. |
+| 6 | **+ Add Column** | Adds another column. |
+| 7 | **Delete table** | Deletes the definition of the table. Recorded rows stay until data retention clears them. |
+| 8 | **Save** | Saves the changes. |
 
-    - **Dataset Library** - opens the Dataset Library page.
+To see the columns of a table without opening it, click **⋮** beside the table name.
 
-2. **Camera** - The live feed. Captures are taken from the raw stream, without the detection boxes.
+![Columns of a Table](/img/software/iriv-edgeai-studio/manual/x-db-columns.webp)
 
-3. **Capture**
+*Figure 7: Columns of a Table*
 
-    - **Name** - give the session a name (e.g. forklift_bay3).
-    - **Start / stop or Fixed length** - record until you press Stop, or for a fixed length.
-    - **Take photo / Start recording** - take a single picture or record a clip.
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **⋮ (Show columns)** | Shows or hides the column list. |
+| 2 | **Columns** | Each column with its type. |
 
-    ![Capture controls](/img/software/iriv-edgeai-studio/image130.webp)
+| Other controls | What it does |
+|---|---|
+| **Database name** | Double-click it, or click the pencil, to rename the database. |
+| **Import .db** | Loads a .db database file into this system. |
+| **Refresh** | Reloads the list of tables or the rows. |
+| **Column header** | Click to sort by that column. Drag its edge to change the width. |
+| **Pager** | First page, Prev, Next and Last page. |
 
-4. **Where It Goes** - Photos are saved to `/mnt/nvme/dataset_image` and clips to `/mnt/nvme/dataset_rec`.
-5. **Latest Photos / Latest Clips** - What you have captured so far, with the total count.
+### SQL Playground
 
-### Dataset Library
+Open the **SQL Playground** tab, type a query and click **Run query**.
 
-Open **Dataset Library** to review, download or delete captured sessions.
+![SQL Playground](/img/software/iriv-edgeai-studio/manual/db-sql.webp)
 
-![Dataset Library](/img/software/iriv-edgeai-studio/image123.webp)
+*Figure 8: SQL Playground*
 
-1. **Capture** - Returns to the Dataset page to capture more.
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **Editor / History / Saved** | Write a query, or reopen earlier and saved queries. |
+| 2 | **Limits** | Queries are read-only, for this system only, and return up to 500 rows. |
+| 3 | **Period** | Pick a period (today, this week, this month or your own dates), then click **Insert period filter** to add it to the query. It applies only to queries that filter by time. |
+| 4 | **Tables** | The tables you can query, for example events, dataset_rows and people_counting. Click one to insert its name. |
+| 5 | **Query editor** | Type your query here, for example SELECT \* FROM people_counting ORDER BY ts DESC. |
+| 6 | **Format SQL / Save query / Run query** | Tidy the layout, keep the query under Saved Queries, or run it (Ctrl+Enter). |
+| 7 | **Results / Messages** | The rows returned appear under Results; Messages shows any errors. |
+| 8 | **Snippets** | Click a snippet to insert it at the cursor. The tabs are Basic, Numbers, Dates, Text and Advanced. |
+| 9 | **\{ \} Snippets** | Shows or hides the Snippets panel. |
 
-2. **Photos / Clips** - Switch between photos and clips; Select all selects every item.
+## Dataset (AI Preparation) {#dataset-ai-preparation}
 
-3. **Download / Delete** - Download or delete the selected items.
+Go to AI Preparation > Dataset to capture photos and short clips for training your own model later. They are taken from the raw stream, with no boxes or text drawn on them.
 
-4. **Library** - Your captured items appear here. If there are none yet, click Capture on the Dataset page.
+![Dataset Page](/img/software/iriv-edgeai-studio/manual/dataset-page.webp)
 
-After labelling and training, convert the model to a Hailo `.hef` with its `.json` file and add it as a [custom model](./ai-models.md#custom-models).
+*Figure 9: Dataset Page*
+
+| No. | Item | What it is and what it does |
+|---|---|---|
+| 1 | **NVMe ready** | Shows that the NVMe drive is ready to store captures. |
+| 2 | **Dataset Library** | Opens the Dataset Library page. |
+| 3 | **Camera** | The live picture. |
+| 4 | **Capture** | Type a **Name** (for example forklift_bay3), choose **Start / stop** or **Fixed length**, then click **Take photo** or **Start recording**. |
+| 5 | **Where it goes** | Photos are saved to /mnt/nvme/dataset_image and clips to /mnt/nvme/dataset_rec. |
+| 6 | **Latest photos / Latest clips** | What you have captured so far. |
+
+Open **Dataset Library** to look through, download or delete what you captured. **Capture** returns to the Dataset page.
+
+![Dataset Library](/img/software/iriv-edgeai-studio/manual/dataset-library.webp)
+
+*Figure 10: Dataset Library*
 
 ---
 
-**Source:** IRIV EdgeAI Studio User Manual, Rev 1.0 (Draft), Cytron.
+**Source:** IRIV EdgeAI Studio User Manual, Rev 1.5 (Draft), Cytron. Written from IRIV EdgeAI Studio version 1.0.16; screens and wording may change in later versions.
